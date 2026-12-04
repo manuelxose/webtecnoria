@@ -7,7 +7,7 @@
   right: -120px;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(29, 78, 216, 0.14) 0%, transparent 72%);
+  background: none;
 }
 
 .talkaris-hero__orb--secondary {
@@ -15,7 +15,7 @@
   left: -60px;
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, rgba(23, 58, 99, 0.08) 0%, transparent 70%);
+  background: none;
 }
 
 .talkaris-copy,
@@ -34,7 +34,7 @@
 }
 
 .talkaris-console .product-console__bubble--brand {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--brand) 100%);
+  background: var(--accent);
 }
 
 .talkaris-feature-grid,
@@ -49,8 +49,7 @@
 .talkaris-usecase {
   border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 250, 253, 0.84) 100%);
+  background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 

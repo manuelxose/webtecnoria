@@ -149,7 +149,8 @@ const FOCUSABLE_SELECTOR = [
         display: flex;
         justify-content: center;
         padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-        background: rgba(6, 6, 14, 0.94);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(10, 23, 48, 0.96);
         backdrop-filter: blur(6px);
       }
 
@@ -229,8 +230,6 @@ const FOCUSABLE_SELECTOR = [
       .consent__options legend {
         padding: 0 4px;
         font-size: 0.75rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgba(255, 255, 255, 0.66);
       }
 

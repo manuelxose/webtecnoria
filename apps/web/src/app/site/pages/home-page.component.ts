@@ -2,9 +2,8 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { ContactFormComponent } from "../components/contact-form.component";
-import { ParticleCanvasComponent } from "../components/particle-canvas.component";
+import { AgentSceneComponent } from "../components/agent-scene.component";
 import {
-  benefitBlocks,
   brandImages,
   challengeCards,
   featuredInsightSlugs,
@@ -47,212 +46,141 @@ const PROCESS_ICONS = [
 @Component({
   selector: "app-home-page",
   standalone: true,
-  imports: [CommonModule, RouterModule, ContactFormComponent, RevealDirective, ParticleCanvasComponent],
+  imports: [CommonModule, RouterModule, ContactFormComponent, RevealDirective, AgentSceneComponent],
   styleUrls: ["./home-page.component.css"],
   template: `
     <div class="home-page">
-      <section class="hero-section hero-section--antigravity home-hero">
-        <div class="hero-mesh-orb hero-mesh-orb--1 hero-mesh-orb--home-1"></div>
-        <div class="hero-mesh-orb hero-mesh-orb--2 hero-mesh-orb--home-2"></div>
-        <div class="hero-mesh-orb hero-mesh-orb--3 hero-mesh-orb--home-3"></div>
-
-        <app-particle-canvas></app-particle-canvas>
-
-        <div class="site-container hero-grid hero-grid--premium">
-          <div class="hero-copy hero-copy--flagship home-hero__copy">
-            <span class="eyebrow home-hero__eyebrow">Software · Automatización · IA</span>
-
-            <h1>
-              Operación precisa.<br>
-              <span class="kinetic-word home-hero__accent">Software</span> que escala contigo.
-            </h1>
-
-            <p class="lead lead--hero home-hero__lead">
-              Construimos el sistema técnico que tu empresa necesita para crecer
-              con menos fricción: aplicaciones a medida, automatizaciones e IA
-              aplicada conectadas sobre una arquitectura coherente.
+      <!-- Hero: copy on calm space, the live agent scene is the one bright element -->
+      <section class="home-hero">
+        <div class="site-container home-hero__grid">
+          <div class="home-hero__copy tr-enter">
+            <span class="eyebrow">Diseño web · Software · Agentes de IA</span>
+            <h1>Operación precisa. Software que escala contigo.</h1>
+            <p class="lead home-hero__lead">
+              Diseñamos webs, software a medida y agentes de IA conectados sobre
+              una arquitectura coherente, para que tu empresa crezca con menos fricción.
             </p>
-
             <div class="hero-actions">
-              <a class="button button-primary" routerLink="/contacto">
-                Solicitar diagnóstico ejecutivo
-              </a>
-              <a class="button button-secondary" routerLink="/servicios">
-                Ver servicios
-              </a>
-            </div>
-
-            <div class="hero-status-bar">
-              <article class="hero-status-item hero-status-item--dark home-hero__status" *ngFor="let metric of metrics">
-                <strong>{{ metric.value }}</strong>
-                <span>{{ metric.label }}</span>
-              </article>
+              <a class="button button-primary" routerLink="/contacto">Solicitar diagnóstico ejecutivo</a>
+              <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
             </div>
           </div>
 
-          <div class="hero-visual-stack">
-            <div class="glass-card glass-card--dark hero-stats-panel hero-stats-panel--dark home-hero__panel">
-              <div class="hero-stats-panel__header">
-                <span class="status-dot status-dot--accent home-status-dot home-status-dot--sm"></span>
-                <span class="hero-stats-panel__label">TecnoRia · Estado del sistema</span>
-              </div>
-              <div class="hero-stats-panel__metrics">
-                <div class="hero-stat-item" *ngFor="let metric of metrics">
-                  <span class="hero-stat-item__value">{{ metric.value }}</span>
-                  <span class="hero-stat-item__label">{{ metric.label }}</span>
-                  <span class="hero-stat-item__detail">{{ metric.detail }}</span>
-                </div>
-              </div>
-              <div class="hero-stats-panel__body">
-                <span class="hero-stats-panel__title">Lo que ordenamos primero</span>
-                <ul class="hero-stats-panel__checklist">
-                  <li *ngFor="let statement of trust">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    {{ statement }}
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <app-agent-scene class="home-hero__scene" kind="agent"></app-agent-scene>
         </div>
+
+        <dl class="site-container home-hero__metrics stagger-children" appReveal>
+          <div class="home-metric" *ngFor="let metric of metrics">
+            <dt>{{ metric.label }}</dt>
+            <dd><strong>{{ metric.value }}</strong>{{ metric.detail }}</dd>
+          </div>
+        </dl>
       </section>
 
-      <section class="section section-alt section-accent--soft home-signature">
-        <div class="site-container proof-bar">
-          <article class="proof-bar__item home-proof-card" *ngFor="let item of signature">
+      <section class="section home-signature">
+        <div class="site-container home-proof stagger-children" appReveal>
+          <article class="home-proof__item" *ngFor="let item of signature; let i = index">
+            <span class="home-proof__index">0{{ i + 1 }}</span>
             <strong>{{ item.title }}</strong>
             <p>{{ item.description }}</p>
           </article>
         </div>
       </section>
 
-      <section class="section home-stage">
-        <div class="site-container split-stage split-stage--feature">
-          <div class="split-stage__media">
-            <div class="section-copy reveal" appReveal>
-              <span class="eyebrow">Dónde solemos entrar</span>
-              <h2>Cuando el negocio se tensiona, la tecnología deja de ser secundaria.</h2>
-              <p class="lead home-copy-muted">
-                Procesos demasiado manuales, soporte saturado, sistemas
-                desconectados o un producto que necesita una base mucho más seria.
-                Ahí es donde entramos.
-              </p>
-              <a class="button button-secondary" routerLink="/soluciones">Ver soluciones por escenario</a>
-            </div>
-
-            <figure class="surface-card visual-card visual-card--feature home-visual-card">
-              <img
-                [src]="systemsImage.src"
-                [alt]="systemsImage.alt"
-                [attr.width]="systemsImage.width"
-                [attr.height]="systemsImage.height"
-                loading="lazy"
-              />
-            </figure>
+      <section class="section section-alt home-stage">
+        <div class="site-container home-split">
+          <div class="section-copy reveal" appReveal>
+            <span class="eyebrow">Dónde solemos entrar</span>
+            <h2>Cuando el negocio se tensiona, la tecnología deja de ser secundaria</h2>
+            <p class="lead">
+              Procesos demasiado manuales, soporte saturado, sistemas
+              desconectados o un producto que necesita una base mucho más seria.
+              Ahí es donde entramos.
+            </p>
+            <a class="button button-secondary" routerLink="/soluciones">Ver soluciones por escenario</a>
           </div>
 
-          <div class="split-stage__cards card-grid card-grid--two stagger-children" appReveal>
-            <article class="surface-card insight-card home-insight-card" *ngFor="let pain of challenges">
-              <h3>{{ pain.title }}</h3>
-              <p>{{ pain.description }}</p>
-            </article>
-          </div>
+          <app-agent-scene class="reveal" appReveal kind="build" caption="tuempresa.com" label="Ilustración animada de una web construyéndose por bloques"></app-agent-scene>
+        </div>
+
+        <div class="site-container card-grid card-grid--two home-pain-grid stagger-children" appReveal>
+          <article class="surface-card home-pain" *ngFor="let pain of challenges">
+            <h3>{{ pain.title }}</h3>
+            <p>{{ pain.description }}</p>
+          </article>
         </div>
       </section>
 
-      <section class="section section-alt home-services-stage">
+      <section class="section home-services-stage">
         <div class="site-container">
           <div class="section-head reveal" appReveal>
             <span class="eyebrow">Servicios principales</span>
-            <h2>Seis líneas de servicio. Un único criterio de ejecución.</h2>
-            <p class="home-copy-muted">
+            <h2>Seis líneas de servicio. Un único criterio de ejecución</h2>
+            <p>
               Cada servicio responde a una intención concreta. Desde discovery
               hasta build, automatización e IA aplicada sin mensajes difusos.
             </p>
           </div>
 
-          <div class="bento-grid bento-grid--services home-service-grid">
-            <div class="bento-card bento-card--gradient reveal home-service-card home-service-card--lead" appReveal>
-              <div class="home-service-card__header">
-                <div class="home-service-card__icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path [attr.d]="serviceIcon(serviceCards[0].key)"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="home-service-card__badge">{{ serviceCards[0].badge }}</span>
-                  <h3 class="home-service-card__title">{{ serviceCards[0].name }}</h3>
-                </div>
-              </div>
-              <p class="home-service-card__summary">{{ serviceCards[0].summary }}</p>
-              <div class="home-service-card__chips">
-                <span class="tech-tag home-service-card__tag" *ngFor="let uc of serviceCards[0].useCases.slice(0, 4)">
-                  {{ uc }}
-                </span>
-              </div>
-              <a class="text-link home-service-card__link" [routerLink]="serviceCards[0].seo.path">Explorar servicio</a>
-            </div>
-
-            <ng-container *ngFor="let service of serviceCards.slice(1); let i = index">
-              <div
-                class="bento-card bento-card--gradient reveal home-service-card home-service-card--compact"
-                appReveal
-                [class]="'bento-card bento-card--gradient reveal home-service-card home-service-card--compact reveal-delay-' + (i + 1)"
-              >
-                <div class="home-service-card__icon home-service-card__icon--compact">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path [attr.d]="serviceIcon(service.key)"/>
-                  </svg>
-                </div>
-                <span class="home-service-card__badge home-service-card__badge--compact">{{ service.badge }}</span>
-                <h3 class="home-service-card__title home-service-card__title--compact">{{ service.name }}</h3>
-                <p class="home-service-card__summary home-service-card__summary--compact">{{ service.summary }}</p>
-                <a class="text-link home-service-card__link" [routerLink]="service.seo.path">Explorar</a>
-              </div>
-            </ng-container>
+          <div class="home-bento stagger-children" appReveal>
+            <a
+              class="bento-card home-service"
+              *ngFor="let service of serviceCards; let first = first"
+              [class.home-service--lead]="first"
+              [routerLink]="service.seo.path"
+            >
+              <span class="home-service__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path [attr.d]="serviceIcon(service.key)"/>
+                </svg>
+              </span>
+              <span class="home-service__badge">{{ service.badge }}</span>
+              <h3>{{ service.name }}</h3>
+              <p>{{ service.summary }}</p>
+              <span class="home-service__chips" *ngIf="first">
+                <span class="tech-tag" *ngFor="let uc of service.useCases.slice(0, 4)">{{ uc }}</span>
+              </span>
+              <span class="home-service__more">
+                Explorar servicio
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="section home-showcase-stage">
+      <section class="section section-alt home-showcase-stage">
         <div class="site-container">
           <div class="section-head reveal" appReveal>
             <span class="eyebrow">Plataformas que construimos</span>
-            <h2>Software real, en producción, resolviendo problemas reales.</h2>
-            <p class="home-copy-muted">
+            <h2>Software real, en producción, resolviendo problemas reales</h2>
+            <p>
               Desde productos propios SaaS hasta plataformas construidas para
               clientes. Cada uno con su arquitectura, su reto y su resultado.
             </p>
           </div>
 
-          <div class="showcase-grid home-showcase-grid stagger-children reveal" appReveal>
-            <div class="showcase-card home-showcase-card" *ngFor="let sc of showcases">
-              <span class="showcase-card__sector" [style.background]="sc.accentColor + '14'" [style.color]="sc.accentColor">
-                {{ sc.sector }}
+          <div class="showcase-grid home-showcase-grid stagger-children" appReveal>
+            <article class="showcase-card home-showcase" *ngFor="let sc of showcases">
+              <span class="home-showcase__sector">
+                <i [style.background]="sc.accentColor"></i>{{ sc.sector }}
               </span>
-              <div class="showcase-card__title">{{ sc.title }}</div>
-              <p class="showcase-card__summary">{{ sc.summary }}</p>
-              <ul class="showcase-card__impact">
+              <h3>{{ sc.title }}</h3>
+              <p>{{ sc.summary }}</p>
+              <ul class="home-showcase__impact">
                 <li *ngFor="let impact of sc.impact">{{ impact }}</li>
               </ul>
-              <a class="showcase-card__cta" [routerLink]="sc.ctaLink">
-                {{ sc.ctaLabel }}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
-            </div>
+              <a class="text-link" [routerLink]="sc.ctaLink">{{ sc.ctaLabel }}</a>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-dark product-stage home-products-stage">
+      <section class="section section-dark home-products-stage">
         <div class="site-container">
-          <div class="section-head section-head--light reveal" appReveal>
-            <span class="eyebrow home-products-stage__eyebrow">Nuestros productos SaaS</span>
-            <h2>Software que construimos para nosotros y desplegamos para equipos que operan de verdad.</h2>
+          <div class="section-head reveal" appReveal>
+            <span class="eyebrow">Nuestros productos SaaS</span>
+            <h2>Software que construimos para nosotros y desplegamos para equipos que operan de verdad</h2>
             <p>
               Además de proyectos a medida, TecnoRia diseña y opera sus propias
               plataformas. Productos pensados para casos reales y disponibles
@@ -260,85 +188,52 @@ const PROCESS_ICONS = [
             </p>
           </div>
 
-          <article class="home-product-card home-product-card--talkaris reveal" appReveal>
-            <div class="home-product-card__copy">
-              <span class="product-card__badge home-product-card__badge">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
-                Producto propio
-              </span>
-              <h3 class="product-card__title">Talkaris</h3>
-              <p class="product-card__desc">{{ products[0].heroCopy }}</p>
-              <div class="product-card__features">
-                <span class="product-card__feature-tag home-product-card__feature-tag" *ngFor="let f of products[0].features">
-                  {{ f }}
-                </span>
+          <div class="home-products">
+            <article class="home-product reveal" appReveal>
+              <div class="home-product__copy">
+                <span class="home-product__badge"><span class="tr-dot"></span>Producto propio</span>
+                <h3>Talkaris</h3>
+                <p>{{ products[0].heroCopy }}</p>
+                <div class="home-product__features">
+                  <span class="chip" *ngFor="let f of products[0].features">{{ f }}</span>
+                </div>
+                <div class="home-product__actions">
+                  <a class="button button-primary" [routerLink]="products[0].ctaPath">{{ products[0].ctaLabel }}</a>
+                  <a class="text-link" [routerLink]="'/productos/' + products[0].slug">Ver plataforma</a>
+                </div>
               </div>
-              <div class="home-product-card__actions">
-                <a class="button button-primary" [routerLink]="products[0].ctaPath">
-                  {{ products[0].ctaLabel }}
-                </a>
-                <a class="text-link home-product-card__link" [routerLink]="'/productos/' + products[0].slug">Ver plataforma</a>
-              </div>
-            </div>
+              <app-agent-scene kind="chat" tone="dark" caption="Talkaris · chat en vivo" label="Ilustración animada de una conversación en el chat de Talkaris"></app-agent-scene>
+            </article>
 
-            <div class="home-product-card__visual">
-              <div class="product-console home-product-card__console">
-                <div class="product-console__head product-console__head--start">
-                  <span class="status-dot status-dot--accent home-status-dot"></span>
-                  <span class="product-console__label">Talkaris chat · enterprise live</span>
+            <article class="home-product reveal" appReveal>
+              <div class="home-product__copy">
+                <span class="home-product__badge"><span class="tr-dot"></span>Producto propio</span>
+                <h3>Auctorio</h3>
+                <p>{{ products[1].heroCopy }}</p>
+                <div class="home-product__features">
+                  <span class="chip" *ngFor="let f of products[1].features">{{ f }}</span>
                 </div>
-                <div class="product-console__stream">
-                  <div class="product-console__bubble product-console__bubble--brand">¿Cómo puedo ayudarte hoy?</div>
-                  <div class="product-console__bubble product-console__bubble--neutral">Necesito información sobre vuestros precios enterprise.</div>
-                  <div class="product-console__bubble product-console__bubble--brand">Puedo enseñarte planes, integraciones y tiempos de despliegue.</div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="home-product-card home-product-card--auctorio reveal" appReveal>
-            <div class="home-product-card__visual">
-              <div class="product-console home-product-card__console home-product-card__console--copper">
-                <div class="product-console__head">
-                  <span class="product-console__label">Auctorio · pipeline editorial</span>
-                  <span class="status-dot status-dot--copper home-status-dot home-status-dot--sm"></span>
-                </div>
-                <div class="home-product-card__workflow">
-                  <div class="home-product-card__workflow-step" *ngFor="let step of ['Brief recibido', 'IA generando', 'Revisión QA', 'Publicado']">
-                    <span class="home-product-card__workflow-dot"></span>
-                    <span>{{ step }}</span>
-                  </div>
+                <div class="home-product__actions">
+                  <a class="button button-primary" [routerLink]="products[1].ctaPath">{{ products[1].ctaLabel }}</a>
+                  <a class="text-link" [routerLink]="'/productos/' + products[1].slug">Ver plataforma</a>
                 </div>
               </div>
-            </div>
-
-            <div class="home-product-card__copy">
-              <span class="product-card__badge home-product-card__badge home-product-card__badge--copper">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
-                Producto propio
-              </span>
-              <h3 class="product-card__title">Auctorio</h3>
-              <p class="product-card__desc">{{ products[1].heroCopy }}</p>
-              <div class="product-card__features">
-                <span class="product-card__feature-tag home-product-card__feature-tag home-product-card__feature-tag--copper" *ngFor="let f of products[1].features">
-                  {{ f }}
-                </span>
-              </div>
-              <div class="home-product-card__actions">
-                <a class="button button-primary home-product-card__button--copper" [routerLink]="products[1].ctaPath">
-                  {{ products[1].ctaLabel }}
-                </a>
-                <a class="text-link home-product-card__link home-product-card__link--copper" [routerLink]="'/productos/' + products[1].slug">Ver plataforma</a>
-              </div>
-            </div>
-          </article>
+              <app-agent-scene
+                kind="pipeline"
+                tone="dark"
+                caption="Auctorio · pipeline editorial"
+                label="Ilustración animada del pipeline editorial de Auctorio"
+                [steps]="auctorioSteps"
+              ></app-agent-scene>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section testimonials-section home-testimonials">
         <div class="site-container section-head reveal" appReveal>
           <span class="eyebrow">Prueba verificable</span>
-          <h2>Productos propios y proyectos que podemos enseñar.</h2>
+          <h2>Productos propios y proyectos que podemos enseñar</h2>
           <p>
             No publicamos testimonios anónimos ni métricas sin fuente. Puedes
             revisar el trabajo real antes de decidir si encaja con tu caso.
@@ -346,17 +241,17 @@ const PROCESS_ICONS = [
         </div>
 
         <div class="site-container card-grid card-grid--three stagger-children" appReveal>
-          <article class="testimonial-card glass-card home-testimonial-card">
+          <article class="glass-card home-proof-card">
             <h3>Talkaris</h3>
             <p>Plataforma conversacional multi-tenant con widget embebible, ingestión de conocimiento y consola de administración.</p>
             <a class="text-link" routerLink="/productos/talkaris">Ver producto</a>
           </article>
-          <article class="testimonial-card glass-card home-testimonial-card">
+          <article class="glass-card home-proof-card">
             <h3>Auctorio</h3>
             <p>Plataforma editorial con IA para generar, revisar y publicar contenido en varios sitios desde un único panel.</p>
             <a class="text-link" routerLink="/productos/auctorio">Ver producto</a>
           </article>
-          <article class="testimonial-card glass-card home-testimonial-card">
+          <article class="glass-card home-proof-card">
             <h3>Guía de Programación TV</h3>
             <p>Desarrollo a cliente de una guía de televisión en tiempo real con SSR, contenido editorial y funciones sociales.</p>
             <a class="text-link" routerLink="/casos-de-exito">Ver casos</a>
@@ -365,34 +260,34 @@ const PROCESS_ICONS = [
       </section>
 
       <section class="section section-alt home-method-stage">
-        <div class="site-container section-head reveal" appReveal>
-          <span class="eyebrow">Método</span>
-          <h2>Una forma de trabajar que reduce incertidumbre y protege la inversión.</h2>
-        </div>
+        <div class="site-container home-method">
+          <div class="home-method__head reveal" appReveal>
+            <span class="eyebrow">Método</span>
+            <h2>Una forma de trabajar que reduce incertidumbre y protege la inversión</h2>
+            <ul class="home-method__trust">
+              <li *ngFor="let statement of trust">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                {{ statement }}
+              </li>
+            </ul>
+          </div>
 
-        <div class="site-container split-stage split-stage--feature">
-          <figure class="surface-card visual-card visual-card--feature home-visual-card">
-            <img
-              [src]="processImage.src"
-              [alt]="processImage.alt"
-              [attr.width]="processImage.width"
-              [attr.height]="processImage.height"
-              loading="lazy"
-            />
-          </figure>
-
-          <div class="timeline-grid timeline-grid--light">
-            <article class="timeline-step timeline-step--light reveal home-method-card" appReveal *ngFor="let step of steps; let i = index">
-              <span class="home-method-card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <ol class="home-steps">
+            <li class="home-step reveal" appReveal *ngFor="let step of steps; let i = index">
+              <span class="home-step__marker" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path [attr.d]="processIcon(i)"/>
                 </svg>
               </span>
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.description }}</p>
-              <small>{{ step.deliverable }}</small>
-            </article>
-          </div>
+              <div>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+                <small>{{ step.deliverable }}</small>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -400,14 +295,14 @@ const PROCESS_ICONS = [
         <div class="site-container split-head reveal" appReveal>
           <div>
             <span class="eyebrow">Insights para comprar mejor</span>
-            <h2>Contenido evergreen para resolver objeciones reales.</h2>
+            <h2>Contenido evergreen para resolver objeciones reales</h2>
           </div>
           <a class="button button-secondary" routerLink="/blog">Ver todos los recursos</a>
         </div>
 
         <div class="site-container editorial-grid stagger-children" appReveal>
-          <article class="editorial-card home-editorial-card" *ngFor="let article of featuredInsights">
-            <span class="chip chip-soft">{{ article.category }}</span>
+          <article class="editorial-card home-editorial" *ngFor="let article of featuredInsights">
+            <span class="chip">{{ article.category }}</span>
             <h3>{{ article.title }}</h3>
             <p>{{ article.summary }}</p>
             <div class="article-meta">{{ article.readingTime }}</div>
@@ -419,19 +314,19 @@ const PROCESS_ICONS = [
       </section>
 
       <section class="section section-alt home-faq-stage">
-        <div class="site-container split-head reveal" appReveal>
-          <div>
+        <div class="site-container home-faq">
+          <div class="home-faq__head reveal" appReveal>
             <span class="eyebrow">FAQ comercial</span>
-            <h2>Preguntas frecuentes antes de pedir reunión.</h2>
+            <h2>Preguntas frecuentes antes de pedir reunión</h2>
+            <a class="button button-secondary" routerLink="/faq">Ver FAQ completa</a>
           </div>
-          <a class="button button-secondary" routerLink="/faq">Ver FAQ completa</a>
-        </div>
 
-        <div class="site-container faq-list">
-          <details class="faq-item home-faq-item" *ngFor="let faq of homeFaqs">
-            <summary>{{ faq.question }}</summary>
-            <p>{{ faq.answer }}</p>
-          </details>
+          <div class="faq-list">
+            <details class="faq-item home-faq-item" *ngFor="let faq of homeFaqs">
+              <summary>{{ faq.question }}</summary>
+              <p>{{ faq.answer }}</p>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -439,10 +334,10 @@ const PROCESS_ICONS = [
         <div class="site-container final-cta final-cta--elevated reveal" appReveal>
           <div>
             <span class="eyebrow">Siguiente paso</span>
-            <h2>Si ya sabes que algo se ha quedado pequeño, lo convertimos en una decisión ejecutable.</h2>
+            <h2>Si ya sabes que algo se ha quedado pequeño, lo convertimos en una decisión ejecutable</h2>
             <p>
               Revisamos contexto, urgencia, encaje y siguiente mejor movimiento:
-              discovery, software, automatización, IA o una combinación razonable.
+              diseño web, software, automatización, agentes de IA o una combinación razonable.
             </p>
           </div>
           <div class="cta-actions">
@@ -457,14 +352,11 @@ const PROCESS_ICONS = [
   `,
 })
 export class HomePageComponent implements OnInit {
-  heroImage = brandImages.hero;
-  systemsImage = brandImages.systems;
-  processImage = brandImages.method;
+  auctorioSteps = ["Brief recibido", "IA generando", "Revisión QA", "Publicado"];
   metrics = heroMetrics;
   signature = proofMoments;
   trust = trustStatements;
   challenges = challengeCards;
-  benefits = benefitBlocks;
   serviceCards = services;
   showcases = featuredShowcases;
   steps = processSteps;

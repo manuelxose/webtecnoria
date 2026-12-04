@@ -1,3 +1,64 @@
+# Sistema de diseño TECNORIA · rediseño 2026-12 (vigente)
+
+> Esta sección es la referencia actual. Todo lo que hay debajo de la línea
+> "Histórico 2025" describe el sistema anterior y se conserva solo como contexto.
+
+## Dirección
+
+- **Producto:** Tecnoria diseña webs, software y agentes de IA a medida para empresas.
+- **Carácter:** preciso, sereno, técnico con calidez.
+- **Mundo:** plano de ingeniería: tinta azul marino sobre papel claro, retícula fina de 96px, nodos conectados.
+- **Momentos:** la escena del hero (agente conectado a web, CRM y docs) y el bloque oscuro de productos.
+- **Firma:** trazo cobre `#be9058`, solo en eyebrows, punto de estado y paso activo de la metodología.
+
+Referencia de estilo: Talkaris (`talkaris/apps/portal`), con cristal esmerilado monocromo y movimiento solo en CSS.
+Guías: ui-ux-pro-max y unslop (Damir Sokolovsky, CC BY 4.0, https://heydamir.design/unslop).
+
+## Tokens (`src/styles.css`, `:root`)
+
+| Rol | Token | Valor |
+|---|---|---|
+| Fondo de página | `--page-gradient` | dos radiales neutros sobre `#f4f5f7` |
+| Texto primario / secundario / apagado | `--ink` / `--ink-soft` / `--ink-muted` | `#09111f` / `#314055` / `#617086` |
+| Acento único (CTA, selección, foco) | `--accent` | `#1d4ed8` (6,7:1 sobre blanco) |
+| Bloques oscuros | `--ink-surface` / `--bg-dark` | `#0a1730` |
+| Firma | `--copper` | `#be9058` (nunca como fondo con texto blanco) |
+| Cristal | `--surface`, `--surface-strong`, `--rim`, `--pane-blur` | `rgba(255,255,255,.64/.86)`, `rgba(255,255,255,.92)`, `blur(20px) saturate(1.4)` |
+| Radios | `--radius-sm/md/lg/xl` | 12 / 14 / 22 / 24 px, píldoras 999px |
+| Sombras | `--shadow-sm/md/lg/xl` | neutras, con un inset de 1px blanco |
+| Easing | `--expo`, `--calm` | `cubic-bezier(.16,1,.3,1)`, `cubic-bezier(.22,1,.36,1)` |
+
+Tipografía: Space Grotesk (títulos) y Manrope (texto), autoalojadas. Pesos 400/500 y 600 como máximo.
+*Sentence case*, sin etiquetas en mayúsculas con tracking y sin texto en degradado.
+
+## Capas CSS
+
+`styles.css` acumula capas históricas. La capa **"TECNORIA AGENCY REDESIGN · 2026-12 · FINAL LAYER"**,
+al final del archivo, es la que manda: los cambios globales se hacen ahí. Debajo están las capas
+"SCENES" (escenas animadas), "Contact form" y "Legacy clean-up".
+
+## Movimiento
+
+- **Reveal por scroll:** las clases `.reveal` y `.stagger-children` animan con `animation-timeline: view()`
+  cuando el navegador lo soporta; si no, `RevealDirective` añade `.visible`, que hace de fallback y en SSR deja el elemento visible.
+- **Entrada del hero:** `.tr-enter`, que solo anima transform (la opacidad retrasaría el LCP). Las escenas usan `tr-fade-in`.
+- **Escenas:** `app-agent-scene` (`kind`: `agent` | `chat` | `build` | `pipeline`, `tone`: `light` | `dark`).
+  Las animaciones quedan en pausa (`is-armed`) hasta que la escena entra en el viewport (`is-live`) y se reproducen una vez.
+- **Microinteracciones:** botones que se elevan 1px, enlaces con subrayado que entra en barrido,
+  tarjetas que se elevan 2px y header de cristal que se compacta al hacer scroll.
+- **Movimiento reducido:** interruptor global; todo queda en su estado final, sin animaciones ni transiciones.
+
+## Restricciones que no se tocan
+
+- Banner de consentimiento: mismos textos, roles y selectores (`button.consent-reopen`, `button.footer-consent-link`).
+  Ninguna analítica antes del consentimiento (GROWTH-02).
+- Formulario de contacto: los ids `#name #email #company #phone #message #privacy`, `.alert-error` y `#success-message`.
+- SEO: un único h1 por página. Título, meta, canonical y JSON-LD los gestiona `seo.service.ts`.
+
+---
+
+# Histórico 2025
+
 # 🎨 Sistema de Diseño B2B Moderno - TecnoRia 2025
 
 ## 📋 Índice

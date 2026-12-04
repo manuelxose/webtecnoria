@@ -44,6 +44,7 @@ export class SiteHeaderComponent implements OnDestroy {
   readonly menuPanelId = "site-header-drawer";
 
   menuOpen = false;
+  scrolled = false;
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser: boolean;
@@ -100,6 +101,14 @@ export class SiteHeaderComponent implements OnDestroy {
     if (event.key === "Escape" && this.menuOpen) {
       event.preventDefault();
       this.closeMenu();
+    }
+  }
+
+  @HostListener("window:scroll")
+  handleWindowScroll(): void {
+    const scrolled = window.scrollY > 24;
+    if (scrolled !== this.scrolled) {
+      this.scrolled = scrolled;
     }
   }
 

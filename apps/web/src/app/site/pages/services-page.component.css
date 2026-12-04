@@ -19,11 +19,9 @@
   position: relative;
   gap: 24px;
   padding: 28px;
-  border-color: rgba(23, 58, 99, 0.08);
-  background:
-    radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 253, 0.92) 100%);
-  box-shadow: 0 28px 70px rgba(9, 17, 31, 0.08);
+  border-color: var(--rim);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
 
 .services-service-card__header,
@@ -58,9 +56,7 @@
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 60%),
-    linear-gradient(135deg, rgba(29, 78, 216, 0.18) 0%, rgba(29, 78, 216, 0.08) 100%);
+  background: var(--accent-soft);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
     0 16px 30px rgba(29, 78, 216, 0.12);
@@ -109,7 +105,7 @@
   background: rgba(29, 78, 216, 0.06);
   color: var(--brand);
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -162,8 +158,8 @@
 .services-service-card__context {
   color: var(--brand);
   font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .services-scenario-head__eyebrow {
@@ -176,9 +172,7 @@
   align-content: start;
   padding: 30px;
   border-color: rgba(255, 255, 255, 0.12);
-  background:
-    radial-gradient(circle at top right, rgba(29, 78, 216, 0.16), transparent 35%),
-    linear-gradient(180deg, rgba(10, 15, 30, 0.9) 0%, rgba(6, 6, 14, 0.96) 100%);
+  background: var(--ink-surface);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 28px 64px rgba(0, 0, 0, 0.24);
@@ -202,9 +196,9 @@
   background: rgba(255, 255, 255, 0.04);
   color: rgba(219, 234, 254, 0.92);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .services-scenario-card p {
@@ -229,8 +223,7 @@
   gap: 24px;
   padding: 34px;
   border-color: rgba(15, 26, 37, 0.08);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 248, 253, 0.92) 100%);
+  background: var(--surface);
 }
 
 .services-final-cta__panel {
@@ -239,7 +232,6 @@
   border: 1px solid rgba(15, 26, 37, 0.08);
   border-radius: 24px;
   background:
-    radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 36%),
     rgba(248, 251, 255, 0.94);
 }
 

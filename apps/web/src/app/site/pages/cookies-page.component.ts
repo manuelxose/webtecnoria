@@ -39,9 +39,7 @@ import { SeoService } from "../services/seo.service";
 
       .article-table thead th {
         font-family: var(--font-heading);
-        font-size: 0.78rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: 0.8125rem;
         color: var(--ink-muted);
       }
 
