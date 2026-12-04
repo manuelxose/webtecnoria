@@ -47,10 +47,7 @@
 }
 
 .talkaris-usecase {
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  padding: 24px 0 0;
 }
 
 .talkaris-usecase--featured {
@@ -65,8 +62,7 @@
 }
 
 .talkaris-tech-tag {
-  padding: 8px 16px;
-  font-size: 0.82rem;
+  padding: 0;
 }
 
 .talkaris-cta__eyebrow {

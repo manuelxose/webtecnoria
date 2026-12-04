@@ -1,39 +1,33 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject, OnInit, signal } from "@angular/core";
+import { Component, Inject, OnInit, signal, inject } from "@angular/core";
 import { ActivatedRoute, RouterModule } from "@angular/router";
 import {
   AUTH_REPOSITORY,
   AuthRepository,
   type AuthUser,
 } from "src/app/domain/repositories/auth.repository";
-import { brandLogos } from "src/app/site/content/site-content";
+import { BrandLogoComponent } from "src/app/site/components/brand-logo.component";
+import { SeoService } from "src/app/site/services/seo.service";
 import { PrivateNavigationService } from "../private-navigation.service";
 
 @Component({
   selector: "app-access-restricted",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, BrandLogoComponent, RouterModule],
   template: `
     <section class="auth-shell">
       <div class="site-container auth-grid auth-grid--single">
-        <article class="auth-panel auth-panel--form surface-card">
+        <article class="auth-panel auth-panel--form">
           <div class="auth-topbar">
-            <a class="brand-logo" routerLink="/" aria-label="Volver a TecnoRia">
-              <img
-                class="brand-logo__asset"
-                [src]="logos.lockup.dark.src"
-                [alt]="logos.lockup.dark.alt"
-                [attr.width]="logos.lockup.dark.width"
-                [attr.height]="logos.lockup.dark.height"
-              >
-            </a>
+            <a class="auth-brand" routerLink="/" aria-label="Volver a TecnoRia">
+          <app-brand-logo></app-brand-logo>
+        </a>
             <button class="back-nav" type="button" (click)="goBack()">
               Volver
             </button>
           </div>
 
           <div class="auth-card-head">
-            <span class="panel-label">Acceso restringido</span>
             <h1>{{ heading() }}</h1>
             <p>{{ description() }}</p>
           </div>
@@ -54,7 +48,6 @@ import { PrivateNavigationService } from "../private-navigation.service";
   `,
 })
 export class AccessRestrictedComponent implements OnInit {
-  logos = brandLogos;
   user = signal<AuthUser | null>(null);
   private readonly routeReason: AuthUser["role"] | null;
 
@@ -63,6 +56,13 @@ export class AccessRestrictedComponent implements OnInit {
     private readonly route: ActivatedRoute,
     private readonly privateNavigation: PrivateNavigationService
   ) {
+    // Private pages: no index, no canonical, their own title (the server also sends X-Robots-Tag).
+    inject(SeoService).update({
+      title: "Acceso restringido",
+      description: "Tu cuenta de TecnoRia no tiene permiso para esta sección del área privada. Vuelve al área que te corresponde o a la web pública.",
+      path: "/acceso-restringido",
+      noIndex: true,
+    });
     const reason = this.route.snapshot.queryParamMap.get("reason");
     this.routeReason =
       reason === "admin" || reason === "editor" || reason === "viewer" || reason === "client"

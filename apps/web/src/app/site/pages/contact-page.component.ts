@@ -26,17 +26,6 @@ import { SeoService } from "../services/seo.service";
             siguiente etapa. Filtramos encaje y te devolvemos una orientación clara.
           </p>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
     </section>
 
@@ -109,7 +98,7 @@ export class ContactPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Contacto para software, automatización, plataformas e IA aplicada",
+      title: "Contacto para software a medida e IA en Galicia",
       description:
         "Contacta con TecnoRia para software a medida, automatización, plataformas e IA aplicada. Diagnóstico inicial y siguiente paso concreto.",
       path: "/contacto",

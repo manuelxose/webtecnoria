@@ -1,13 +1,18 @@
 <header class="site-header" [class.is-menu-open]="menuOpen" [class.is-scrolled]="scrolled">
+  <div class="site-header__meta">
+    <div class="site-container site-header__meta-inner">
+      <span class="site-header__meta-note">{{ region }} · Diseño web, software e IA</span>
+      <span class="site-header__meta-links">
+        <a [href]="'tel:' + phone">{{ phoneLabel }}</a>
+        <a [href]="'mailto:' + email">{{ email }}</a>
+        <a routerLink="/auth-login">Área privada</a>
+      </span>
+    </div>
+  </div>
+  <span class="site-header__progress" aria-hidden="true"></span>
   <div class="site-container site-header__bar">
     <a class="site-header__brand" routerLink="/" aria-label="Ir a la home de TecnoRia">
-      <img
-        class="site-header__brand-lockup"
-        [src]="logos.lockup.dark.src"
-        [alt]="logos.lockup.dark.alt"
-        [attr.width]="logos.lockup.dark.width"
-        [attr.height]="logos.lockup.dark.height"
-      >
+      <app-brand-logo></app-brand-logo>
     </a>
 
     <nav class="site-header__desktop-nav" aria-label="Navegación principal">
@@ -24,8 +29,6 @@
     </nav>
 
     <div class="site-header__desktop-actions">
-      <a class="site-header__utility" routerLink="/auth-login">Área privada</a>
-      <a class="site-header__utility" [href]="'tel:' + phone">{{ phoneLabel }}</a>
       <a class="button button-primary site-header__primary-action" routerLink="/contacto">
         Solicitar diagnóstico
       </a>
@@ -66,13 +69,7 @@
   <div class="site-container site-header__drawer-inner">
     <div class="site-header__drawer-head">
       <div class="site-header__drawer-copy">
-        <img
-          class="site-header__drawer-lockup"
-          [src]="logos.lockup.light.src"
-          [alt]="logos.lockup.light.alt"
-          [attr.width]="logos.lockup.light.width"
-          [attr.height]="logos.lockup.light.height"
-        >
+        <app-brand-logo tone="light"></app-brand-logo>
         <p>
           Rutas rápidas para revisar capacidades, evaluar encaje y abrir una
           conversación técnica con criterio.

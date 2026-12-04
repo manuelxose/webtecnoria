@@ -25,17 +25,6 @@ import { SeoService } from "../services/seo.service";
             y pueda defenderse tanto desde producto como desde operativa.
           </p>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
     </section>
 
@@ -104,7 +93,7 @@ import { SeoService } from "../services/seo.service";
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-closing">
       <div class="site-container final-cta">
         <div>
           <span class="eyebrow">Relaciones de trabajo</span>
@@ -117,7 +106,7 @@ import { SeoService } from "../services/seo.service";
         </div>
         <div class="cta-actions">
           <a class="button button-primary" routerLink="/contacto">Hablar con el equipo</a>
-          <a class="button button-ghost" routerLink="/metodologia">Ver método</a>
+          <a class="button button-secondary" routerLink="/metodologia">Ver método</a>
         </div>
       </div>
     </section>
@@ -133,7 +122,7 @@ export class AboutPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Empresa tecnológica con foco en criterio, arquitectura y ejecución",
+      title: "Empresa tecnológica de software a medida e IA",
       description:
         "TecnoRia es una empresa tecnológica orientada a software a medida, automatización, IA aplicada y plataformas con un enfoque claro de negocio y sistema.",
       path: "/empresa",

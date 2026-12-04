@@ -500,8 +500,8 @@ export const serviceArticleLinks: Record<string, string[]> = {
   ],
   automation: [
     "cuando-automatizar-procesos-empresa",
-    "ia-para-equipos-operativos",
-    "migrar-software-legacy-sin-romper-operativa",
+    "automatizacion-documental-finanzas-y-operaciones",
+    "cuadros-de-mando-operativos-cuando-excel-ya-no-da",
   ],
   chatbots: [
     "chatbots-atencion-cliente-empresa",
@@ -510,17 +510,17 @@ export const serviceArticleLinks: Record<string, string[]> = {
   ],
   ai: [
     "ia-para-equipos-operativos",
+    "asistentes-internos-para-onboarding-y-soporte-distribuido",
     "chatbots-atencion-cliente-empresa",
-    "migrar-software-legacy-sin-romper-operativa",
   ],
   saas: [
     "que-necesitas-antes-de-crear-un-saas",
+    "roadmap-producto-b2b-que-entra-en-el-primer-build",
     "cuanto-cuesta-desarrollar-software-medida",
-    "software-medida-vs-herramienta-estandar",
   ],
   consulting: [
-    "software-medida-vs-herramienta-estandar",
-    "migrar-software-legacy-sin-romper-operativa",
+    "discovery-tecnico-que-debe-salir-de-la-primera-fase",
+    "crm-erp-o-software-propio-cuando-integrar-y-cuando-construir",
     "cuanto-cuesta-desarrollar-software-medida",
   ],
 };
@@ -540,7 +540,7 @@ export const services: ServiceEntry[] = [
     seo: {
       title: "Desarrollo de software a medida para empresas",
       description:
-        "Creamos software a medida, herramientas internas y plataformas de negocio para empresas que necesitan ordenar operativa, integrar sistemas y escalar con una base técnica seria.",
+        "Desarrollo de software a medida para empresas: herramientas internas y plataformas que ordenan la operativa, integran sistemas y escalan con seguridad.",
       path: "/servicios/desarrollo-software-medida",
       keywords: [
         "desarrollo de software a medida",
@@ -682,7 +682,7 @@ export const services: ServiceEntry[] = [
     seo: {
       title: "Automatización de procesos empresariales",
       description:
-        "Automatizamos tareas, integramos sistemas y digitalizamos procesos internos para mejorar eficiencia, control y velocidad operativa en empresas y equipos en crecimiento.",
+        "Automatización de procesos para empresas: integramos sistemas y eliminamos tareas manuales para ganar control, velocidad y eficiencia operativa.",
       path: "/servicios/automatizacion-procesos",
       keywords: [
         "automatizacion de procesos empresariales",
@@ -826,7 +826,7 @@ export const services: ServiceEntry[] = [
     seo: {
       title: "Desarrollo de chatbots para empresas",
       description:
-        "Desarrollamos chatbots para empresas, asistentes virtuales y automatización conversacional para captar, atender y operar mejor en web, WhatsApp y canales internos.",
+        "Chatbots y asistentes virtuales para empresas en web, WhatsApp y canales internos, conectados a tus sistemas para captar y atender mejor.",
       path: "/servicios/desarrollo-chatbots-empresas",
       keywords: [
         "desarrollo de chatbots",
@@ -951,6 +951,12 @@ export const services: ServiceEntry[] = [
         description:
           "Cuando el asistente debe activar tareas, sincronizar datos y conectarse con la operativa diaria.",
       },
+      {
+        label: "Talkaris, nuestra plataforma de chatbots",
+        path: "/productos/talkaris",
+        description:
+          "Cuando prefieres partir de una plataforma propia ya en producción en lugar de un desarrollo desde cero.",
+      },
     ],
     relatedCaseSlugs: ["automatizacion-conversacional-soporte"],
   },
@@ -968,7 +974,7 @@ export const services: ServiceEntry[] = [
     seo: {
       title: "Inteligencia artificial para empresas",
       description:
-        "Desarrollamos soluciones de inteligencia artificial para empresas: agentes, copilotos, clasificación de datos y automatización inteligente conectada a procesos reales.",
+        "Inteligencia artificial para empresas: agentes, copilotos, clasificación de datos y automatización inteligente conectada a procesos reales.",
       path: "/servicios/inteligencia-artificial-empresas",
       keywords: [
         "inteligencia artificial para empresas",
@@ -1248,7 +1254,7 @@ export const services: ServiceEntry[] = [
     seo: {
       title: "Consultoría tecnológica para empresas",
       description:
-        "Análisis, auditoría y planificación técnica para empresas que necesitan definir una solución digital, revisar software existente o priorizar una hoja de ruta realista.",
+        "Consultoría tecnológica para empresas: análisis, auditoría y plan técnico para definir una solución digital o priorizar una hoja de ruta realista.",
       path: "/servicios/consultoria-tecnologica",
       keywords: [
         "consultoria tecnologica",
@@ -1516,9 +1522,9 @@ export const articles: ArticleEntry[] = [
     ctaLabel: "Ver automatización",
     ctaLink: "/servicios/automatizacion-procesos",
     seo: {
-      title: "Cuándo conviene automatizar procesos en una empresa",
+      title: "Cuándo automatizar procesos en una empresa",
       description:
-        "Identifica cuándo un proceso manual ya está frenando a tu equipo y cómo priorizar automatizaciones con impacto real.",
+        "Cuándo conviene automatizar procesos en una empresa: señales de que un proceso manual frena al equipo y qué automatizar primero con impacto real.",
       path: "/blog/cuando-automatizar-procesos-empresa",
       keywords: [
         "cuando automatizar procesos",
@@ -1641,7 +1647,7 @@ export const articles: ArticleEntry[] = [
     seo: {
       title: "Qué necesitas antes de crear un SaaS",
       description:
-        "Checklist de negocio, producto y tecnología para lanzar un SaaS con alcance realista y base sólida desde el inicio.",
+        "Checklist de negocio, producto y tecnología para lanzar un SaaS con un alcance realista, una base técnica sólida y prioridades claras desde el inicio.",
       path: "/blog/que-necesitas-antes-de-crear-un-saas",
       keywords: ["crear saas", "que necesito antes de crear un saas"],
     },
@@ -1826,7 +1832,7 @@ export const articles: ArticleEntry[] = [
     seo: {
       title: "Migrar software legacy sin romper la operativa",
       description:
-        "Guía para revisar software legacy, priorizar riesgo y modernizar sistemas sin detener la operativa diaria.",
+        "Guía para revisar software legacy, priorizar riesgos y modernizar sistemas por fases sin detener la operativa diaria ni perder el control del negocio.",
       path: "/blog/migrar-software-legacy-sin-romper-operativa",
       keywords: [
         "migrar software legacy",
@@ -1889,7 +1895,7 @@ export const articles: ArticleEntry[] = [
     publishedAt: "2026-03-10",
     tags: ["discovery", "alcance", "priorización"],
     seo: {
-      title: "Discovery técnico: qué debería salir de una primera fase",
+      title: "Qué debe salir de un discovery técnico",
       description:
         "Guía práctica para entender qué entregables y decisiones deberían salir de una primera fase de discovery técnico bien planteada.",
       path: "/blog/discovery-tecnico-que-debe-salir-de-la-primera-fase",
@@ -2005,7 +2011,7 @@ export const articles: ArticleEntry[] = [
     publishedAt: "2026-03-08",
     tags: ["documentos", "operaciones", "finanzas"],
     seo: {
-      title: "Automatización documental para finanzas y operaciones",
+      title: "Automatización documental: finanzas y operaciones",
       description:
         "Señales para saber cuándo conviene automatizar flujos documentales en equipos financieros y operativos sin añadir más opacidad al proceso.",
       path: "/blog/automatizacion-documental-finanzas-y-operaciones",
@@ -2063,7 +2069,7 @@ export const articles: ArticleEntry[] = [
     publishedAt: "2026-03-07",
     tags: ["asistentes", "onboarding", "soporte interno"],
     seo: {
-      title: "Asistentes internos para onboarding y soporte distribuido",
+      title: "Asistentes internos para onboarding y soporte",
       description:
         "Casos donde un asistente interno conectado a conocimiento y procesos mejora onboarding y soporte distribuido sin generar dependencia ciega.",
       path: "/blog/asistentes-internos-para-onboarding-y-soporte-distribuido",
@@ -2121,9 +2127,9 @@ export const articles: ArticleEntry[] = [
     publishedAt: "2026-03-06",
     tags: ["producto", "roadmap", "mvp"],
     seo: {
-      title: "Roadmap de producto B2B: qué entra en el primer build",
+      title: "Roadmap B2B: qué entra en el primer build",
       description:
-        "Criterios para definir el primer build de un producto B2B sin inflar el alcance ni hipotecar la evolución del roadmap.",
+        "Criterios para definir el primer build de un producto B2B: qué entra, qué se aplaza y cómo evitar inflar el alcance o hipotecar el roadmap.",
       path: "/blog/roadmap-producto-b2b-que-entra-en-el-primer-build",
       keywords: [
         "roadmap producto b2b",
@@ -2179,7 +2185,7 @@ export const articles: ArticleEntry[] = [
     publishedAt: "2026-03-05",
     tags: ["reporting", "operaciones", "dashboard"],
     seo: {
-      title: "Cuadros de mando operativos: cuándo Excel ya no da",
+      title: "Cuadros de mando operativos cuando Excel no basta",
       description:
         "Señales para detectar cuándo un reporting manual basado en Excel ya no ofrece la trazabilidad y velocidad que necesita la operación.",
       path: "/blog/cuadros-de-mando-operativos-cuando-excel-ya-no-da",
@@ -2317,6 +2323,7 @@ export const sitemapGroups: SitemapGroup[] = [
       { label: "Recursos", path: "/blog" },
       { label: "FAQ", path: "/faq" },
       { label: "Contacto", path: "/contacto" },
+      { label: "Política de privacidad", path: "/politica-de-privacidad" },
       { label: "Política de cookies", path: "/politica-de-cookies" },
     ],
   },
@@ -2326,6 +2333,13 @@ export const sitemapGroups: SitemapGroup[] = [
       label: service.name,
       path: service.seo.path,
     })),
+  },
+  {
+    title: "Productos",
+    links: [
+      { label: "Talkaris — plataforma de chatbots", path: "/productos/talkaris" },
+      { label: "Auctorio — plataforma editorial con IA", path: "/productos/auctorio" },
+    ],
   },
   {
     title: "Contenido evergreen",
@@ -2475,9 +2489,9 @@ export const ownProducts: OwnProduct[] = [
     ctaLabel: "Solicitar demo de Talkaris",
     ctaPath: "/contacto",
     seo: {
-      title: "Talkaris — Plataforma de chatbots y asistentes conversacionales para empresas",
+      title: "Talkaris — Plataforma de chatbots para empresas",
       description:
-        "Talkaris es la plataforma SaaS de TecnoRia para desplegar chatbots enterprise multi-canal. Soporte conversacional, cualificación comercial y asistentes internos conectados a tu conocimiento y sistemas.",
+        "Talkaris, la plataforma de TecnoRia para desplegar chatbots multicanal: atención al cliente, cualificación comercial y asistentes conectados a tu conocimiento.",
       path: "/productos/talkaris",
       keywords: [
         "plataforma chatbots empresas",
@@ -2573,9 +2587,9 @@ export const ownProducts: OwnProduct[] = [
     ctaLabel: "Ver Auctorio en acción",
     ctaPath: "/contacto",
     seo: {
-      title: "Auctorio — Plataforma editorial con IA para generar y publicar contenido",
+      title: "Auctorio — Plataforma editorial con IA",
       description:
-        "Auctorio convierte briefs en artículos completos con texto generado por IA, imágenes automáticas y publicación multisitio. La plataforma editorial de TecnoRia para equipos que escalan contenido sin perder calidad.",
+        "Auctorio convierte briefs en artículos con texto e imágenes generados por IA y los publica en varios sitios a la vez. La plataforma editorial de TecnoRia.",
       path: "/productos/auctorio",
       keywords: [
         "plataforma editorial ia",

@@ -2,17 +2,42 @@
   display: block;
 }
 
-/* Floating glass bar; condenses (tighter, more opaque) once the page scrolls */
+/* Ruled paper bar, flush to the top. Condenses and gains a hairline on scroll;
+   a 2px accent line tracks reading progress where scroll timelines exist. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 70;
-  padding-top: 16px;
-  transition: padding 320ms var(--expo);
+  border-bottom: 1px solid transparent;
+  background: rgba(244, 245, 247, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 320ms var(--expo), background-color 320ms var(--expo);
 }
 
 .site-header.is-scrolled {
-  padding-top: 8px;
+  border-bottom-color: var(--rule);
+  background: rgba(244, 245, 247, 0.92);
+}
+
+.site-header__progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header__progress {
+    animation: header-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes header-progress {
+  to { transform: scaleX(1); }
 }
 
 .site-header__bar {
@@ -20,36 +45,20 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  min-height: 64px;
-  padding: 8px 8px 8px 20px;
-  border: 1px solid var(--rim);
-  border-radius: 999px;
-  background: var(--surface);
-  backdrop-filter: var(--pane-blur);
-  -webkit-backdrop-filter: var(--pane-blur);
-  box-shadow: var(--shadow-sm);
-  transition:
-    background-color 320ms var(--expo),
-    box-shadow 320ms var(--expo),
-    min-height 320ms var(--expo);
+  min-height: 72px;
+  transition: min-height 320ms var(--expo);
 }
 
 .is-scrolled .site-header__bar {
-  min-height: 56px;
-  background: var(--surface-strong);
-  box-shadow: var(--shadow-md);
+  min-height: 60px;
 }
-
 .site-header__brand {
   display: flex;
   align-items: center;
+  min-height: 44px;
   min-width: 0;
 }
 
-.site-header__brand-lockup {
-  width: auto;
-  height: 32px;
-}
 
 .site-header__desktop-nav,
 .site-header__desktop-actions {
@@ -66,7 +75,7 @@
 .site-header__mobile-cta {
   display: none;
   min-height: 44px;
-  padding-inline: 16px;
+  padding-left: 16px;
 }
 
 .site-header__toggle {
@@ -77,9 +86,9 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-ctl);
+  background: transparent;
 }
 
 .site-header__toggle span {
@@ -156,8 +165,8 @@
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--ink-line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-ctl);
+  background: transparent;
   color: #ffffff;
   font-weight: 500;
 }
@@ -311,8 +320,8 @@
 
   .site-header__primary-action {
     min-height: 44px;
-    margin-left: 4px;
-    padding-inline: 18px;
+    margin-left: 8px;
+    padding-left: 18px;
     font-size: 0.875rem;
     white-space: nowrap;
   }
@@ -321,5 +330,30 @@
   .site-header__backdrop,
   .site-header__drawer {
     display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-header {
+    transition: transform 420ms var(--expo), border-color 320ms var(--expo), background-color 320ms var(--expo);
+  }
+
+  .site-header.is-scrolled {
+    transform: translateY(-44px);
+  }
+
+  .site-header__bar {
+    min-height: 68px;
+  }
+
+  .is-scrolled .site-header__bar {
+    min-height: 64px;
+  }
+
+  .site-header__desktop-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
   }
 }

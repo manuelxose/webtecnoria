@@ -1,12 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject, OnInit } from "@angular/core";
+import { Component, Inject, OnInit, inject } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, RouterModule } from "@angular/router";
 import {
   AUTH_REPOSITORY,
   AuthRepository,
 } from "src/app/domain/repositories/auth.repository";
-import { brandLogos } from "src/app/site/content/site-content";
+import { BrandLogoComponent } from "src/app/site/components/brand-logo.component";
+import { SeoService } from "src/app/site/services/seo.service";
 import { parseApiError } from "../parse-api-error";
 
 @Component({
@@ -14,7 +15,7 @@ import { parseApiError } from "../parse-api-error";
   templateUrl: "./auth-re-password.component.html",
   styleUrls: ["./auth-re-password.component.css"],
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, BrandLogoComponent, FormsModule, RouterModule],
 })
 export class AuthRePasswordComponent implements OnInit {
   token = "";
@@ -25,13 +26,19 @@ export class AuthRePasswordComponent implements OnInit {
   errorMessage = "";
   successMessage = "";
   returnUrl: string | null = null;
-  logos = brandLogos;
 
   constructor(
     @Inject(AUTH_REPOSITORY)
     private readonly authRepository: AuthRepository,
     private readonly route: ActivatedRoute
-  ) {}
+  ) {
+    // Private pages: no index, no canonical, their own title (the server also sends X-Robots-Tag).
+    inject(SeoService).update({
+      title: "Recuperar acceso al área privada",
+      description: "Restablece la contraseña del área privada de TecnoRia con un enlace temporal de un solo uso enviado a tu email autorizado.",
+      path: "/auth-re-password",
+      noIndex: true,
+    });}
 
   ngOnInit(): void {
     this.token = this.route.snapshot.queryParamMap.get("token") ?? "";

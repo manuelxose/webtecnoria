@@ -18,12 +18,14 @@ import {
   SITE_EMAIL,
   SITE_PHONE,
   SITE_PHONE_LABEL,
+  SITE_REGION,
 } from "../content/site-content";
+import { BrandLogoComponent } from "./brand-logo.component";
 
 @Component({
   selector: "app-site-header",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BrandLogoComponent],
   templateUrl: "./site-header.component.html",
   styleUrls: ["./site-header.component.css"],
 })
@@ -40,6 +42,7 @@ export class SiteHeaderComponent implements OnDestroy {
   readonly phone = SITE_PHONE;
   readonly phoneLabel = SITE_PHONE_LABEL;
   readonly email = SITE_EMAIL;
+  readonly region = SITE_REGION;
   readonly logos = brandLogos;
   readonly menuPanelId = "site-header-drawer";
 

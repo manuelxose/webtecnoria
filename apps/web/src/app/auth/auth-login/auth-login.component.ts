@@ -8,6 +8,7 @@ import {
   OnInit,
   PLATFORM_ID,
   ViewChild,
+  inject,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router, RouterModule } from "@angular/router";
@@ -16,7 +17,8 @@ import {
   AuthRepository,
 } from "src/app/domain/repositories/auth.repository";
 import { getPublicRuntimeConfig } from "src/app/infrastructure/runtime/public-runtime-config";
-import { brandLogos } from "src/app/site/content/site-content";
+import { BrandLogoComponent } from "src/app/site/components/brand-logo.component";
+import { SeoService } from "src/app/site/services/seo.service";
 import { PrivateNavigationService } from "../private-navigation.service";
 import { parseApiError } from "../parse-api-error";
 
@@ -27,7 +29,7 @@ let googleScriptPromise: Promise<void> | null = null;
   templateUrl: "./auth-login.component.html",
   styleUrls: ["./auth-login.component.css"],
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, BrandLogoComponent, FormsModule, RouterModule],
 })
 export class AuthLoginComponent implements OnInit, AfterViewInit {
   @ViewChild("googleButtonHost")
@@ -44,7 +46,6 @@ export class AuthLoginComponent implements OnInit, AfterViewInit {
   googleErrorMessage = "";
   googleUnavailableMessage = "";
   returnUrl: string | null = null;
-  logos = brandLogos;
 
   private readonly isBrowser: boolean;
   private googleButtonRendered = false;
@@ -57,6 +58,13 @@ export class AuthLoginComponent implements OnInit, AfterViewInit {
     private readonly ngZone: NgZone,
     @Inject(PLATFORM_ID) platformId: object
   ) {
+    // Private pages: no index, no canonical, their own title (the server also sends X-Robots-Tag).
+    inject(SeoService).update({
+      title: "Acceso al área privada",
+      description: "Acceso privado de TecnoRia para el equipo y para clientes con cuenta autorizada: panel interno, contenidos y portal cliente.",
+      path: "/auth-login",
+      noIndex: true,
+    });
     this.isBrowser = isPlatformBrowser(platformId);
     this.returnUrl = this.privateNavigation.getReturnUrl(this.route);
 

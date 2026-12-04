@@ -1,4 +1,6 @@
 import { CommonModule } from "@angular/common";
+import { AgentSceneComponent } from "../components/agent-scene.component";
+import { PointerDirective } from "../directives/pointer.directive";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import {
@@ -11,7 +13,7 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-case-studies-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AgentSceneComponent, PointerDirective],
   template: `
     <section class="page-hero section">
       <div class="site-container page-hero__split page-hero__split--visual">
@@ -25,18 +27,13 @@ import { SeoService } from "../services/seo.service";
             en el trabajo diario o en la salida al mercado.
           </p>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
+      <figure class="site-container tr-figure">
+        <div class="tr-figure__frame tilt" appPointer>
+          <app-agent-scene kind="agent"></app-agent-scene>
+        </div>
+        <figcaption><span>Fig. 01</span>Un agente que lee el CRM, responde y deja la conversación registrada.</figcaption>
+      </figure>
     </section>
 
     <section class="section">
@@ -81,7 +78,7 @@ import { SeoService } from "../services/seo.service";
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-closing">
       <div class="site-container final-cta">
         <div>
           <span class="eyebrow">Siguiente paso</span>
@@ -93,7 +90,7 @@ import { SeoService } from "../services/seo.service";
         </div>
         <div class="cta-actions">
           <a class="button button-primary" routerLink="/contacto">Quiero una propuesta</a>
-          <a class="button button-ghost" routerLink="/servicios">Ver servicios</a>
+          <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
         </div>
       </div>
     </section>
@@ -107,7 +104,7 @@ export class CaseStudiesPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Casos de éxito de software, automatización, producto e IA aplicada",
+      title: "Casos de éxito en software, producto e IA",
       description:
         "Proyectos propios y desarrollos con permiso del cliente: problema, solución e impacto en software, automatización, plataformas, chatbots e IA aplicada.",
       path: "/casos-de-exito",

@@ -17,7 +17,27 @@ import {
   PUBLISH_DATE,
   ServiceLinkEntry,
 } from "../content/site-content";
+import { RevealDirective } from "../directives/reveal.directive";
 import { SeoService } from "../services/seo.service";
+
+// Search-result limits; SeoService appends " | TecnoRia" (11 chars) to the title.
+const fits = (text: unknown, min: number, max: number): text is string =>
+  typeof text === "string" && text.trim().length >= min && text.trim().length <= max;
+
+// GROWTH-03: the largest measured CTR leak keeps a related link from every article.
+const PINNED_RELATED = "cuanto-cuesta-desarrollar-software-medida";
+
+// Pinned article first, then rotate from the current one so every article gets inbound links.
+function neighbours<T extends { slug: string }>(items: T[], slug: string, count = 3): T[] {
+  const pinned = items.filter((item) => item.slug === PINNED_RELATED && item.slug !== slug);
+  const others = items.filter((item) => item.slug !== slug && item.slug !== PINNED_RELATED);
+  const start = Math.max(0, items.findIndex((item) => item.slug === slug));
+  const rotated = Array.from(
+    { length: Math.min(count - pinned.length, others.length) },
+    (_, k) => others[(start + k) % others.length]
+  );
+  return [...pinned, ...rotated];
+}
 
 type BlogCardView = {
   category: string;
@@ -159,7 +179,7 @@ type ApiArticleView = {
 @Component({
   selector: "app-article-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, RevealDirective],
   styleUrls: ["./article-page.component.css"],
   template: `
     <ng-container *ngIf="article as current">
@@ -174,22 +194,12 @@ type ApiArticleView = {
               <span>{{ current.publishedLabel }}</span>
             </div>
           </div>
-
-          <figure class="surface-card visual-card visual-card--page article-hero__visual">
-            <img
-              [src]="articleVisual.src"
-              [alt]="articleVisual.alt"
-              [attr.width]="articleVisual.width"
-              [attr.height]="articleVisual.height"
-              loading="eager"
-            />
-          </figure>
         </div>
       </section>
 
       <section class="section">
         <div class="site-container article-layout article-layout--editorial">
-          <article class="article-content surface-card article-content--editorial">
+          <article class="article-content article-content--editorial">
             <div class="article-callout article-callout--editorial">
               <strong>Lo importante no es leer más tecnología. Lo importante es decidir mejor.</strong>
               <p>
@@ -256,34 +266,23 @@ type ApiArticleView = {
         <div class="site-container split-head">
           <div>
             <span class="eyebrow">Relacionados</span>
-            <h2>Más contenido conectado a la misma intención de búsqueda o decisión.</h2>
+            <h2>Sigue leyendo sobre esta decisión</h2>
           </div>
         </div>
-        <div class="site-container card-grid card-grid--three article-related-grid">
-          <article class="surface-card article-card article-card--related" *ngFor="let item of related">
-            <figure class="article-card__media">
-              <img
-                [src]="item.image.src"
-                [alt]="item.image.alt"
-                [attr.width]="item.image.width"
-                [attr.height]="item.image.height"
-                loading="lazy"
-              />
-            </figure>
-
-            <div class="article-card__body">
-              <span class="chip chip-soft">{{ item.category }}</span>
+        <ol class="site-container article-related stagger-children" appReveal>
+          <li *ngFor="let item of related">
+            <a class="article-related__link" [routerLink]="item.path">
+              <span class="article-related__meta">{{ item.category }}</span>
               <h3>{{ item.title }}</h3>
               <p>{{ item.summary }}</p>
-              <a class="text-link" [routerLink]="item.path">{{ item.title }}</a>
-            </div>
-          </article>
-        </div>
+            </a>
+          </li>
+        </ol>
       </section>
     </ng-container>
 
     <section class="section" *ngIf="notFound">
-      <div class="site-container surface-card">
+      <div class="site-container">
         <span class="eyebrow">Contenido no encontrado</span>
         <h1>Este artículo no existe o ya no está disponible.</h1>
         <p class="lead">
@@ -388,11 +387,16 @@ export class ArticlePageComponent implements OnInit {
 
       const articleVisual = getArticleVisualBySlug(slug);
       this.articleVisual = articleVisual;
+      // The CMS fields win while they fit the limits; otherwise the reviewed copy in site-content.
+      const seoTitle = fits(apiArticle.seoTitle, 19, 49)
+        ? apiArticle.seoTitle
+        : staticCounterpart?.seo.title ?? String(apiArticle.seoTitle ?? `${this.article.title} | Recursos`);
+      const seoDescription = fits(apiArticle.seoDescription, 120, 160)
+        ? apiArticle.seoDescription
+        : staticCounterpart?.seo.description ?? String(apiArticle.seoDescription ?? this.article.summary ?? "");
       this.seo.update({
-        title: String(apiArticle.seoTitle ?? `${this.article.title} | Recursos`),
-        description: String(
-          apiArticle.seoDescription ?? this.article.summary ?? ""
-        ),
+        title: seoTitle,
+        description: seoDescription,
         path: `/blog/${slug}`,
         type: "article",
         imagePath: this.resolveSeoImage(articleVisual.src),
@@ -404,7 +408,7 @@ export class ArticlePageComponent implements OnInit {
           ]),
           this.seo.createArticleSchema(
             this.article.title,
-            String(apiArticle.seoDescription ?? this.article.summary ?? ""),
+            seoDescription,
             `/blog/${slug}`,
             this.article.publishedAt,
             this.resolveSeoImage(articleVisual.src)
@@ -425,9 +429,7 @@ export class ArticlePageComponent implements OnInit {
           staticArticle.publishedAt ?? PUBLISH_DATE
         ),
       };
-      this.related = articles
-        .filter((item) => item.slug !== slug)
-        .slice(0, 3)
+      this.related = neighbours(articles, slug)
         .map((item) => ({
           category: item.category,
           title: item.title,
@@ -543,19 +545,17 @@ export class ArticlePageComponent implements OnInit {
         });
       }
 
-      return [...merged.values()]
-        .filter((item) => item.slug !== slug && item.title)
+      const ordered = [...merged.values()]
+        .filter((item) => item.title)
         .sort(
           (left, right) =>
             new Date(right.publishedAt).getTime() -
             new Date(left.publishedAt).getTime()
-        )
-        .slice(0, 3)
+        );
+      return neighbours(ordered, slug)
         .map(({ slug: _slug, publishedAt: _publishedAt, ...item }) => item);
     } catch {
-      return articles
-        .filter((item) => item.slug !== slug)
-        .slice(0, 3)
+      return neighbours(articles, slug)
         .map((item) => ({
           category: item.category,
           title: item.title,

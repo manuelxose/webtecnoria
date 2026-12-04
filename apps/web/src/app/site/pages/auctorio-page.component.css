@@ -25,10 +25,7 @@
 }
 
 .auctorio-stat .stat-highlight__value {
-  background: #8b6535;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--copper-ink);
 }
 
 .auctorio-button {
@@ -44,31 +41,28 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid rgba(9, 17, 31, 0.08);
-  border-radius: 16px;
-  background: rgba(248, 250, 253, 0.92);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
 }
 
 .auctorio-console__step-num {
   min-width: 24px;
   color: var(--copper);
-  font-family: var(--font-heading);
-  font-size: 0.76rem;
-  font-weight: 600;
+  color: var(--copper-ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
 }
 
 .auctorio-console__step-title {
   color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .auctorio-eyebrow,
 .auctorio-cta__eyebrow {
-  color: var(--copper);
-  border-color: rgba(190, 144, 88, 0.18);
-  background: rgba(190, 144, 88, 0.08);
+  border: 0;
+  background: none;
 }
 
 .auctorio-workflow,
@@ -78,11 +72,7 @@
 }
 
 .auctorio-workflow {
-  overflow: hidden;
-  border: 1px solid rgba(9, 17, 31, 0.08);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  overflow: visible;
 }
 
 .auctorio-workflow__num {
@@ -90,10 +80,7 @@
 }
 
 .auctorio-usecase {
-  border: 1px solid rgba(255, 255, 255, 0.84);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  padding: 24px 0 0;
 }
 
 .auctorio-usecase h3 {
@@ -101,6 +88,5 @@
 }
 
 .auctorio-tech-tag {
-  padding: 8px 16px;
-  font-size: 0.82rem;
+  padding: 0;
 }

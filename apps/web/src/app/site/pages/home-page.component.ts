@@ -17,6 +17,7 @@ import {
   services,
   trustStatements,
 } from "../content/site-content";
+import { PointerDirective } from "../directives/pointer.directive";
 import { RevealDirective } from "../directives/reveal.directive";
 import { SeoService } from "../services/seo.service";
 
@@ -46,7 +47,7 @@ const PROCESS_ICONS = [
 @Component({
   selector: "app-home-page",
   standalone: true,
-  imports: [CommonModule, RouterModule, ContactFormComponent, RevealDirective, AgentSceneComponent],
+  imports: [CommonModule, RouterModule, ContactFormComponent, RevealDirective, PointerDirective, AgentSceneComponent],
   styleUrls: ["./home-page.component.css"],
   template: `
     <div class="home-page">
@@ -55,7 +56,7 @@ const PROCESS_ICONS = [
         <div class="site-container home-hero__grid">
           <div class="home-hero__copy tr-enter">
             <span class="eyebrow">Diseño web · Software · Agentes de IA</span>
-            <h1>Operación precisa. Software que escala contigo.</h1>
+            <h1>Diseño web, software a medida e IA para empresas en Galicia</h1>
             <p class="lead home-hero__lead">
               Diseñamos webs, software a medida y agentes de IA conectados sobre
               una arquitectura coherente, para que tu empresa crezca con menos fricción.
@@ -66,7 +67,9 @@ const PROCESS_ICONS = [
             </div>
           </div>
 
-          <app-agent-scene class="home-hero__scene" kind="agent"></app-agent-scene>
+          <div class="home-hero__scene tilt" appPointer>
+            <app-agent-scene kind="agent"></app-agent-scene>
+          </div>
         </div>
 
         <dl class="site-container home-hero__metrics stagger-children" appReveal>
@@ -76,6 +79,10 @@ const PROCESS_ICONS = [
           </div>
         </dl>
       </section>
+
+      <div class="tr-ticker" aria-hidden="true">
+        <span class="tr-ticker__line">Diseño web <i>/</i> Software a medida <i>/</i> Agentes de IA <i>/</i> Automatización <i>/</i> SaaS</span>
+      </div>
 
       <section class="section home-signature">
         <div class="site-container home-proof stagger-children" appReveal>
@@ -122,30 +129,24 @@ const PROCESS_ICONS = [
             </p>
           </div>
 
-          <div class="home-bento stagger-children" appReveal>
-            <a
-              class="bento-card home-service"
-              *ngFor="let service of serviceCards; let first = first"
-              [class.home-service--lead]="first"
-              [routerLink]="service.seo.path"
-            >
-              <span class="home-service__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path [attr.d]="serviceIcon(service.key)"/>
-                </svg>
-              </span>
-              <span class="home-service__badge">{{ service.badge }}</span>
-              <h3>{{ service.name }}</h3>
-              <p>{{ service.summary }}</p>
-              <span class="home-service__chips" *ngIf="first">
-                <span class="tech-tag" *ngFor="let uc of service.useCases.slice(0, 4)">{{ uc }}</span>
-              </span>
-              <span class="home-service__more">
-                Explorar servicio
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-            </a>
-          </div>
+          <ol class="home-index stagger-children" appReveal>
+            <li *ngFor="let service of serviceCards; let i = index">
+              <a class="home-index__row" [routerLink]="service.seo.path">
+                <span class="home-index__num">0{{ i + 1 }}</span>
+                <span class="home-index__name">
+                  <small>{{ service.badge }}</small>
+                  <h3>{{ service.name }}</h3>
+                </span>
+                <p>{{ service.summary }}</p>
+                <span class="home-index__go" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path [attr.d]="serviceIcon(service.key)"/>
+                  </svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -202,7 +203,9 @@ const PROCESS_ICONS = [
                   <a class="text-link" [routerLink]="'/productos/' + products[0].slug">Ver plataforma</a>
                 </div>
               </div>
-              <app-agent-scene kind="chat" tone="dark" caption="Talkaris · chat en vivo" label="Ilustración animada de una conversación en el chat de Talkaris"></app-agent-scene>
+              <div class="tilt tr-drift" appPointer>
+                <app-agent-scene kind="chat" tone="dark" caption="Talkaris · chat en vivo" label="Ilustración animada de una conversación en el chat de Talkaris"></app-agent-scene>
+              </div>
             </article>
 
             <article class="home-product reveal" appReveal>
@@ -218,13 +221,15 @@ const PROCESS_ICONS = [
                   <a class="text-link" [routerLink]="'/productos/' + products[1].slug">Ver plataforma</a>
                 </div>
               </div>
-              <app-agent-scene
-                kind="pipeline"
-                tone="dark"
-                caption="Auctorio · pipeline editorial"
-                label="Ilustración animada del pipeline editorial de Auctorio"
-                [steps]="auctorioSteps"
-              ></app-agent-scene>
+              <div class="tilt tr-drift" appPointer>
+                <app-agent-scene
+                  kind="pipeline"
+                  tone="dark"
+                  caption="Auctorio · pipeline editorial"
+                  label="Ilustración animada del pipeline editorial de Auctorio"
+                  [steps]="auctorioSteps"
+                ></app-agent-scene>
+              </div>
             </article>
           </div>
         </div>

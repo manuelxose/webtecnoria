@@ -31,6 +31,34 @@ Guías: ui-ux-pro-max y unslop (Damir Sokolovsky, CC BY 4.0, https://heydamir.de
 Tipografía: Space Grotesk (títulos) y Manrope (texto), autoalojadas. Pesos 400/500 y 600 como máximo.
 *Sentence case*, sin etiquetas en mayúsculas con tracking y sin texto en degradado.
 
+## Capa editorial (2026-12, manda sobre todo lo demás)
+
+`src/styles/editorial.css` se carga después de `styles.css` (ver `angular.json`) y es donde se hacen los cambios globales.
+Dirección: cuaderno técnico impreso. Nada de tarjetas: el contenido va separado por filetes (`--rule`) y espacio, con
+rejillas asimétricas (columna de margen 3/12 en los `.section-head` y escalonado en `.card-grid--three`).
+Firma: índice de sección numerado por CSS (`counter(tr-sec)`) en mono cobre (`--copper-ink` #8b5e2b, 5,1:1 sobre papel).
+Los únicos objetos con marco son los momentos: las escenas `app-agent-scene`. Los heros interiores son tipográficos
+(sin imagen): eyebrow en la columna de margen y h1 grande en la de 9/12.
+Movimiento: revelados y stagger por scroll, `.tr-ticker` desplazado por scroll, apertura con `clip-path` de las bandas
+`.section-dark`, barra de progreso en el header, inclinación por puntero (`.tilt` + `PointerDirective`, desactivada con
+movimiento reducido y puntero táctil) y filetes que se dibujan al pasar el ratón.
+Las secciones usan `overflow: clip`, nunca `hidden`: `hidden` crea un contenedor de scroll que congela las animaciones
+`view()` y rompe los `position: sticky` de dentro.
+
+- **Logo:** `app-brand-logo` (`tone`: `dark` | `light`) dibuja la marca en SVG + la palabra en la tipografía del sitio.
+  Los archivos de `/assets/brand` quedan para JSON-LD y tarjetas sociales.
+- **Botones:** `.button-primary` es tinta con un bloque de flecha en azul que se desliza al pasar el ratón;
+  `.button-secondary` es un contorno con flecha de texto. Radio 4px. En fondos oscuros el primario pasa a blanco.
+- **Consentimiento:** tarjeta abajo a la izquierda en escritorio, hoja inferior en móvil (el lanzador del chat se oculta
+  mientras está abierto en móvil). Las tres acciones tienen el mismo peso.
+- **Blog y artículos:** listas con filetes por tema (cabecera sticky a la izquierda), artículo a 68ch con índice
+  numerado en la columna de margen.
+- **Área privada:** portada en tinta a sangre (pantalla completa, rayado de cuaderno) a la izquierda y formulario
+  centrado sobre papel; en móvil la portada se reduce para que el formulario quede en la primera pantalla.
+- **Figuras de portada:** `figure.tr-figure` con una escena `app-agent-scene` y pie «Fig. 01» en mono. Una por página
+  como máximo y no en todas (hoy: servicios, soluciones, metodología, casos).
+- **Footer:** sin margen superior; un filete blanco al 10 % lo separa de una banda oscura final.
+
 ## Capas CSS
 
 `styles.css` acumula capas históricas. La capa **"TECNORIA AGENCY REDESIGN · 2026-12 · FINAL LAYER"**,
@@ -44,8 +72,8 @@ al final del archivo, es la que manda: los cambios globales se hacen ahí. Debaj
 - **Entrada del hero:** `.tr-enter`, que solo anima transform (la opacidad retrasaría el LCP). Las escenas usan `tr-fade-in`.
 - **Escenas:** `app-agent-scene` (`kind`: `agent` | `chat` | `build` | `pipeline`, `tone`: `light` | `dark`).
   Las animaciones quedan en pausa (`is-armed`) hasta que la escena entra en el viewport (`is-live`) y se reproducen una vez.
-- **Microinteracciones:** botones que se elevan 1px, enlaces con subrayado que entra en barrido,
-  tarjetas que se elevan 2px y header de cristal que se compacta al hacer scroll.
+- **Microinteracciones:** flecha del botón que se desliza, enlaces con subrayado que entra en barrido,
+  filas con filete que se dibuja y header que esconde la franja superior al hacer scroll.
 - **Movimiento reducido:** interruptor global; todo queda en su estado final, sin animaciones ni transiciones.
 
 ## Restricciones que no se tocan

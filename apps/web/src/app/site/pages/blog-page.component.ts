@@ -14,6 +14,7 @@ import {
   getArticleVisualBySlug,
   PUBLISH_DATE,
 } from "../content/site-content";
+import { RevealDirective } from "../directives/reveal.directive";
 import { SeoService } from "../services/seo.service";
 
 type BlogClusterKey = "software" | "automation" | "ai" | "strategy";
@@ -96,235 +97,87 @@ const BLOG_CLUSTER_MAP = new Map(
 @Component({
   selector: "app-blog-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, RevealDirective],
   styleUrls: ["./blog-page.component.css"],
   template: `
     <section class="page-hero section blog-hero">
-      <div class="site-container blog-hero__frame">
-        <div class="blog-hero__copy">
-          <span class="eyebrow">Recursos</span>
-          <h1>Contenido editorial pensado para orientar decisiones técnicas y operativas con criterio.</h1>
-          <p class="lead">
-            Este hub no depende de una plantilla rígida ni de tres categorías
-            fijas. Agrupamos por intención editorial para que el archivo pueda
-            crecer con software, automatización, IA o contenido nuevo sin
-            romper composición ni jerarquía.
-          </p>
-
-          <div class="blog-hero__signals">
-            <article class="blog-hero__signal" *ngFor="let signal of articleSignals">
-              <strong>{{ signal.value }}</strong>
-              <span>{{ signal.label }}</span>
-              <p>{{ signal.detail }}</p>
-            </article>
-          </div>
-        </div>
-
-        <aside class="surface-card blog-hero__panel">
-          <span class="panel-label">Radar editorial</span>
-          <h2>Arquitectura, operación, producto, IA y decisión de negocio en una estructura preparada para escalar.</h2>
-          <p>
-            Si mañana entran diez artículos nuevos o aparece una categoría
-            distinta, el hub los reagrupa por cluster y mantiene lectura,
-            contraste y orden visual.
-          </p>
-
-          <div class="blog-radar-grid">
-            <article class="blog-radar-card" *ngFor="let cluster of clusterViews; trackBy: trackByClusterKey">
-              <div class="blog-radar-card__topline">
-                <span>{{ cluster.label }}</span>
-                <strong>{{ cluster.articles.length }}</strong>
-              </div>
-              <h3>{{ cluster.title }}</h3>
-              <p>{{ cluster.description }}</p>
-              <small>
-                {{
-                  cluster.topCategories.length
-                    ? cluster.topCategories.join(" · ")
-                    : "Preparado para absorber contenido nuevo"
-                }}
-              </small>
-            </article>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" *ngIf="featuredArticle as featured">
-      <div class="site-container">
-        <article class="surface-card blog-featured-article">
-          <figure class="blog-featured-article__media">
-            <img
-              [src]="featured.image.src"
-              [alt]="featured.image.alt"
-              [attr.width]="featured.image.width"
-              [attr.height]="featured.image.height"
-              loading="eager"
-            />
-          </figure>
-
-          <div class="blog-featured-article__copy">
-            <div class="blog-featured-article__topline">
-              <span class="chip chip-soft">{{ featured.category }}</span>
-              <span class="blog-featured-article__cluster-badge">
-                {{ getClusterDefinition(featured.clusterKey).label }}
-              </span>
-            </div>
-
-            <h2>{{ featured.title }}</h2>
-            <p>{{ featured.summary }}</p>
-
-            <div class="article-meta blog-featured-article__meta">
-              <span>{{ featured.readingTime }}</span>
-              <span>{{ formatDate(featured.publishedAt) }}</span>
-            </div>
-
-            <div class="blog-featured-article__actions">
-              <a class="button button-primary" [routerLink]="featured.path">
-                Leer artículo destacado
-              </a>
-              <a class="button button-secondary" routerLink="/contacto">
-                Solicitar diagnóstico
-              </a>
-            </div>
-
-            <div class="blog-featured-article__coverage">
-              <article class="blog-featured-article__coverage-card">
-                <span class="panel-label">Cluster principal</span>
-                <strong>{{ getClusterDefinition(featured.clusterKey).title }}</strong>
-                <p>{{ getClusterDefinition(featured.clusterKey).kicker }}</p>
-              </article>
-
-              <article class="blog-featured-article__coverage-card">
-                <span class="panel-label">Cobertura actual</span>
-                <div class="blog-featured-article__pill-list">
-                  <span class="blog-featured-article__pill" *ngFor="let cluster of activeClusterViews; trackBy: trackByClusterKey">
-                    <strong>{{ cluster.articles.length }}</strong>
-                    <span>{{ cluster.label }}</span>
-                  </span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-accent">
-      <div class="site-container split-head blog-overview-head">
-        <div>
-          <span class="eyebrow">Cobertura por cluster</span>
-          <h2>El archivo se organiza por intención editorial, no por una taxonomía frágil.</h2>
-        </div>
-        <p class="blog-overview-head__copy">
-          Cada bloque resume cobertura real, categorías activas y la última
-          publicación de ese frente editorial.
+      <div class="site-container blog-hero__inner">
+        <span class="eyebrow">Recursos</span>
+        <h1>Contenido editorial pensado para orientar decisiones técnicas y operativas con criterio.</h1>
+        <p class="lead">
+          Guías sobre software a medida, automatización, IA aplicada y
+          producto: qué cuesta, qué alcance tiene sentido y cuándo conviene
+          cada opción antes de invertir.
         </p>
-      </div>
-
-      <div class="site-container blog-cluster-grid">
-        <article class="surface-card blog-cluster-card" *ngFor="let cluster of clusterViews; trackBy: trackByClusterKey">
-          <div class="blog-cluster-card__topline">
-            <span class="chip chip-soft">{{ cluster.label }}</span>
-            <strong class="blog-cluster-card__count">{{ cluster.articles.length }}</strong>
+        <dl class="blog-hero__stats">
+          <div>
+            <dt>Artículos</dt>
+            <dd>{{ archiveArticles.length }}</dd>
           </div>
-          <h3>{{ cluster.title }}</h3>
+          <div>
+            <dt>Temas</dt>
+            <dd>{{ activeClusterViews.length }}</dd>
+          </div>
+          <div>
+            <dt>Categorías</dt>
+            <dd>{{ uniqueCategoryCount }}</dd>
+          </div>
+        </dl>
+        <nav class="blog-hero__topics" aria-label="Temas del blog">
+          <a *ngFor="let cluster of activeClusterViews; trackBy: trackByClusterKey" [href]="'#tema-' + cluster.key">
+            {{ cluster.title }}
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section blog-featured" *ngIf="featuredArticle as featured">
+      <div class="site-container blog-featured__row">
+        <span class="eyebrow">Destacado</span>
+        <div class="blog-featured__meta">
+          <span>{{ featured.category }}</span>
+          <span>{{ formatDate(featured.publishedAt) }}</span>
+          <span>{{ featured.readingTime }}</span>
+        </div>
+        <h2><a [routerLink]="featured.path">{{ featured.title }}</a></h2>
+        <p class="lead">{{ featured.summary }}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" [routerLink]="featured.path">Leer artículo destacado</a>
+          <a class="button button-secondary" routerLink="/contacto">Solicitar diagnóstico</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-container" *ngIf="loadError">
+      <div class="alert alert-error" role="status">{{ loadError }}</div>
+    </div>
+
+    <section
+      class="section blog-topic"
+      *ngFor="let cluster of archiveClusters; trackBy: trackByClusterKey"
+      [attr.id]="'tema-' + cluster.key"
+    >
+      <div class="site-container blog-topic__grid">
+        <header class="blog-topic__head">
+          <span class="eyebrow">{{ cluster.label }}</span>
+          <h2>{{ cluster.title }}</h2>
           <p>{{ cluster.description }}</p>
-          <div class="blog-cluster-card__categories" *ngIf="cluster.topCategories.length">
-            <span class="blog-cluster-card__category" *ngFor="let category of cluster.topCategories">
-              {{ category }}
-            </span>
-          </div>
-          <small *ngIf="cluster.latestPublishedAt">
-            Última publicación {{ formatDate(cluster.latestPublishedAt) }}
-          </small>
-        </article>
-      </div>
-    </section>
+          <small>{{ cluster.articles.length }} artículos · {{ cluster.categories.join(" · ") }}</small>
+        </header>
 
-    <section class="section">
-      <div class="site-container split-head blog-list-head">
-        <div>
-          <span class="eyebrow">Archivo editorial</span>
-          <h2>Un archivo preparado para crecer sin cards estrechas, huecos raros ni composiciones rotas.</h2>
-        </div>
-        <div class="blog-list-head__meta">
-          <span>{{ archiveArticles.length }} artículos en archivo</span>
-          <span>{{ uniqueCategoryCount }} categorías activas</span>
-        </div>
-      </div>
-
-      <div class="site-container" *ngIf="loadError">
-        <div class="alert alert-error" role="status">
-          {{ loadError }}
-        </div>
-      </div>
-
-      <div class="site-container blog-archive">
-        <section class="blog-cluster-section" *ngFor="let cluster of archiveClusters; trackBy: trackByClusterKey">
-          <div class="blog-cluster-section__head">
-            <div>
-              <div class="blog-cluster-section__topline">
-                <span class="chip chip-soft">{{ cluster.label }}</span>
-                <div class="blog-cluster-section__meta">
-                  <span>{{ cluster.articles.length }} artículos</span>
-                  <span>{{ cluster.categories.length }} categorías</span>
-                </div>
-              </div>
-              <h3>{{ cluster.title }}</h3>
-              <p class="blog-cluster-section__summary">{{ cluster.description }}</p>
-            </div>
-
-            <small *ngIf="cluster.topCategories.length">
-              {{ cluster.topCategories.join(" · ") }}
-            </small>
-          </div>
-
-          <div class="blog-archive-grid">
-            <article class="editorial-card blog-editorial-card" *ngFor="let article of cluster.articles; trackBy: trackBySlug">
-              <figure class="blog-editorial-card__media">
-                <img
-                  [src]="article.image.src"
-                  [alt]="article.image.alt"
-                  [attr.width]="article.image.width"
-                  [attr.height]="article.image.height"
-                  loading="lazy"
-                />
-              </figure>
-
-              <div class="blog-editorial-card__body">
-                <div class="blog-editorial-card__meta">
-                  <span class="chip chip-soft">{{ article.category }}</span>
-                  <span class="article-meta">{{ formatDate(article.publishedAt) }}</span>
-                </div>
-                <h4>{{ article.title }}</h4>
-                <p>{{ article.summary }}</p>
-                <div class="editorial-card__footer blog-editorial-card__footer">
-                  <span class="article-meta">{{ article.readingTime }}</span>
-                  <a class="text-link" [routerLink]="article.path">{{ article.title }}</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section class="section section-accent">
-      <div class="site-container section-head">
-        <span class="eyebrow">Backlog editorial</span>
-        <h2>La siguiente tanda ya está pensada para reforzar topical authority sin perder foco comercial.</h2>
-      </div>
-
-      <div class="site-container blog-backlog-grid">
-        <article class="surface-card blog-backlog-card" *ngFor="let item of backlogCards">
-          <div class="blog-backlog-card__topline">
-            <span class="chip chip-soft">{{ item.intent }}</span>
-            <span class="blog-backlog-card__cluster">{{ item.clusterLabel }}</span>
-          </div>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.clusterTitle }}</p>
-        </article>
+        <ol class="blog-list stagger-children" appReveal>
+          <li class="blog-list__item" *ngFor="let article of cluster.articles; trackBy: trackBySlug">
+            <a class="blog-list__link" [routerLink]="article.path">
+              <span class="blog-list__meta">
+                <span>{{ article.category }}</span>
+                <span>{{ formatDate(article.publishedAt) }}</span>
+              </span>
+              <h3>{{ article.title }}</h3>
+              <p>{{ article.summary }}</p>
+              <span class="blog-list__time">{{ article.readingTime }}</span>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
   `,
@@ -420,9 +273,9 @@ export class BlogPageComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.seo.update({
-      title: "Recursos sobre software a medida, automatización e IA aplicada",
+      title: "Recursos: software a medida, automatización e IA",
       description:
-        "Blog de TecnoRia con contenido evergreen sobre software a medida, automatización de procesos, plataformas, chatbots e inteligencia artificial aplicada a negocio.",
+        "Guías de TecnoRia sobre software a medida, automatización, chatbots e IA aplicada: costes, alcance y cuándo conviene cada opción para tu empresa.",
       path: "/blog",
       imagePath: brandImages.systems.src,
       keywords: [

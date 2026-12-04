@@ -2,14 +2,8 @@
   <div class="site-container auth-grid">
     <aside class="auth-panel auth-panel--accent">
       <div class="auth-topbar">
-        <a class="brand-logo brand-logo--light auth-brand" routerLink="/" aria-label="Volver a TecnoRia">
-          <img
-            class="brand-logo__asset"
-            [src]="logos.lockup.light.src"
-            [alt]="logos.lockup.light.alt"
-            [attr.width]="logos.lockup.light.width"
-            [attr.height]="logos.lockup.light.height"
-          >
+        <a class="auth-brand" routerLink="/" aria-label="Volver a TecnoRia">
+          <app-brand-logo tone="light"></app-brand-logo>
         </a>
       </div>
 
@@ -21,15 +15,14 @@
       </p>
 
       <ul class="plain-list auth-checklist">
-        <li>Alta manual con revison de rol y permisos.</li>
+        <li>Alta manual con revisión de rol y permisos.</li>
         <li>Acceso pensado para equipo interno o colaboradores autorizados.</li>
-        <li>Confirmacion por email al solicitante y aviso directo al administrador.</li>
+        <li>Confirmación por email al solicitante y aviso directo al administrador.</li>
       </ul>
     </aside>
 
-    <article class="auth-panel auth-panel--form surface-card">
+    <article class="auth-panel auth-panel--form">
       <div class="auth-card-head">
-        <span class="panel-label">Alta</span>
         <h2>Solicitar nuevo usuario</h2>
         <p>
           Envia tus datos y revisaremos el acceso antes de habilitar el usuario.

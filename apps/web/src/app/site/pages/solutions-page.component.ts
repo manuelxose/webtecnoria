@@ -1,4 +1,6 @@
 import { CommonModule } from "@angular/common";
+import { AgentSceneComponent } from "../components/agent-scene.component";
+import { PointerDirective } from "../directives/pointer.directive";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import {
@@ -11,7 +13,7 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-solutions-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AgentSceneComponent, PointerDirective],
   template: `
     <section class="page-hero section">
       <div class="site-container page-hero__split page-hero__split--visual">
@@ -24,18 +26,13 @@ import { SeoService } from "../services/seo.service";
             plataforma o introducir IA sobre una base ya madura.
           </p>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
+      <figure class="site-container tr-figure">
+        <div class="tr-figure__frame tilt" appPointer>
+          <app-agent-scene kind="pipeline" label="Ilustración animada de un proceso manual convertido en pasos automáticos"></app-agent-scene>
+        </div>
+        <figcaption><span>Fig. 01</span>Un proceso que hoy se hace a mano, convertido en pasos automáticos.</figcaption>
+      </figure>
     </section>
 
     <section class="section">
@@ -73,7 +70,7 @@ import { SeoService } from "../services/seo.service";
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-closing">
       <div class="site-container final-cta">
         <div>
           <span class="eyebrow">Orientación</span>
@@ -86,7 +83,7 @@ import { SeoService } from "../services/seo.service";
         </div>
         <div class="cta-actions">
           <a class="button button-primary" routerLink="/contacto">Pedir orientación</a>
-          <a class="button button-ghost" routerLink="/servicios">Explorar servicios</a>
+          <a class="button button-secondary" routerLink="/servicios">Explorar servicios</a>
         </div>
       </div>
     </section>
@@ -101,7 +98,7 @@ export class SolutionsPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Soluciones para operaciones, automatización, producto e IA aplicada",
+      title: "Soluciones para operaciones, producto e IA",
       description:
         "Soluciones por escenario y tipo de empresa para orientar mejor la demanda de software a medida, automatización, plataformas, chatbots e IA aplicada.",
       path: "/soluciones",

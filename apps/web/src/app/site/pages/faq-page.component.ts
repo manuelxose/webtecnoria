@@ -47,7 +47,7 @@ import { SeoService } from "../services/seo.service";
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-closing">
       <div class="site-container final-cta">
         <div>
           <span class="eyebrow">¿Aún con dudas?</span>
@@ -55,7 +55,7 @@ import { SeoService } from "../services/seo.service";
         </div>
         <div class="cta-actions">
           <a class="button button-primary" routerLink="/contacto">Hablar con nosotros</a>
-          <a class="button button-ghost" routerLink="/servicios">Ver servicios</a>
+          <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
         </div>
       </div>
     </section>
@@ -68,7 +68,7 @@ export class FaqPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Preguntas frecuentes sobre software, automatización e IA aplicada",
+      title: "Preguntas frecuentes sobre software e IA aplicada",
       description:
         "FAQ de TecnoRia para resolver dudas sobre proyectos, encaje, tiempos, mantenimiento, chatbots, IA aplicada y evolución de software existente.",
       path: "/faq",

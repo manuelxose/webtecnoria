@@ -1,4 +1,6 @@
 import { CommonModule } from "@angular/common";
+import { AgentSceneComponent } from "../components/agent-scene.component";
+import { PointerDirective } from "../directives/pointer.directive";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { brandImages, processSteps, proofMoments } from "../content/site-content";
@@ -7,7 +9,7 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-process-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AgentSceneComponent, PointerDirective],
   template: `
     <section class="page-hero section">
       <div class="site-container page-hero__split page-hero__split--visual">
@@ -20,18 +22,13 @@ import { SeoService } from "../services/seo.service";
             criterio y una función clara dentro del negocio.
           </p>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
+      <figure class="site-container tr-figure">
+        <div class="tr-figure__frame tilt" appPointer>
+          <app-agent-scene kind="pipeline" caption="metodología" [steps]="sceneSteps" label="Ilustración animada de las fases de un proyecto"></app-agent-scene>
+        </div>
+        <figcaption><span>Fig. 01</span>Cada fase cierra con un entregable antes de abrir la siguiente.</figcaption>
+      </figure>
     </section>
 
     <section class="section section-accent">
@@ -117,6 +114,8 @@ import { SeoService } from "../services/seo.service";
   `,
 })
 export class ProcessPageComponent implements OnInit {
+  readonly sceneSteps = ["Diagnóstico", "Arquitectura", "Desarrollo por fases", "Medición"];
+
   visual = brandImages.method;
   principles = proofMoments;
   steps = processSteps;
@@ -125,7 +124,7 @@ export class ProcessPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Método de trabajo para proyectos de software, automatización e IA",
+      title: "Método de trabajo para proyectos de software e IA",
       description:
         "Método de TecnoRia para discovery, blueprint, desarrollo, lanzamiento y evolución de proyectos de software, automatización e IA aplicada.",
       path: "/metodologia",

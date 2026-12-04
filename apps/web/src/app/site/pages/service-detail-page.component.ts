@@ -38,16 +38,6 @@ import { SeoService } from "../services/seo.service";
           </div>
 
           <div class="page-hero__aside">
-            <figure class="surface-card visual-card visual-card--page">
-              <img
-                class="page-hero__visual"
-                [src]="current.heroVisual.src"
-                [alt]="current.heroVisual.alt"
-                [attr.width]="current.heroVisual.width"
-                [attr.height]="current.heroVisual.height"
-                loading="eager"
-              />
-            </figure>
 
             <aside class="surface-card service-fit-card">
               <span class="panel-label">Ideal para</span>

@@ -41,9 +41,9 @@ export class SitemapPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Mapa web",
+      title: "Mapa web de servicios, productos y recursos",
       description:
-        "Mapa web con la estructura principal de servicios, soluciones, recursos y páginas de conversión de TecnoRia.",
+        "Mapa web de TecnoRia con la estructura de servicios, soluciones, productos, recursos y páginas de contacto para encontrar cada sección rápidamente.",
       path: "/mapa-web",
       imagePath: brandImages.systems.src,
       schemas: [

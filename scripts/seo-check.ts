@@ -49,7 +49,25 @@ async function request(path: string, redirect: RequestRedirect = "follow") {
 }
 
 async function main(): Promise<void> {
+  // Two CMS posts: one with SEO fields outside the limits (as production's DB row), one inside them.
+  const body = ["Uno", "Dos", "Tres"].map((h) => `<h2>${h}</h2><p>${"Texto editorial de prueba. ".repeat(8)}</p>`).join("");
+  const cmsPosts: Record<string, object> = {
+    "cuando-automatizar-procesos-empresa": {
+      seoTitle: "Cuándo conviene automatizar procesos en una empresa",
+      seoDescription: "Identifica cuándo un proceso manual ya está frenando a tu equipo y cómo priorizar automatizaciones con impacto real.",
+    },
+    "ia-para-equipos-operativos": {
+      seoTitle: "IA para equipos operativos: por dónde empezar",
+      seoDescription: "Cómo introducir IA en equipos operativos sin romper procesos: casos de uso, datos necesarios, gobierno y medición del impacto en el día a día.",
+    },
+  };
   const api = createServer((request, response) => {
+    const slug = request.url?.match(/^\/api\/v1\/blog\/([^/?]+)/)?.[1] ?? "";
+    if (cmsPosts[slug]) {
+      response.writeHead(200, { "Content-Type": "application/json" });
+      response.end(JSON.stringify({ slug, title: `Artículo ${slug}`, status: "publish", content: body, publishedAt: "2026-03-11", ...cmsPosts[slug] }));
+      return;
+    }
     response.writeHead(404, { "Content-Type": "application/json" });
     response.end(JSON.stringify({ code: "NOT_FOUND" }));
   });
@@ -92,6 +110,7 @@ async function main(): Promise<void> {
     assert.ok(Array.isArray(homeSchema["@graph"]));
     assert.ok(homeSchema["@graph"].length >= 3);
 
+    const inbound = new Map<string, Set<string>>();
     for (const path of PUBLIC_PATHS) {
       const page = await request(path);
       assert.equal(page.status, 200, `${path} returned ${page.status}`);
@@ -109,7 +128,25 @@ async function main(): Promise<void> {
         1,
         `${path} must have exactly one H1`
       );
+      // Design rule: two ink bands never touch; the footer counts as one.
+      const bandTones = [
+        ...html.slice(0, html.indexOf("<footer")).matchAll(/<section\b[^>]*\bclass="([^"]*)"/g),
+      ].map((match) => /\bsection-dark\b/.test(match[1]));
+      bandTones.push(true);
+      assert.ok(
+        !bandTones.some((dark, index) => dark && bandTones[index - 1]),
+        `${path} has two dark bands in a row`
+      );
       jsonLd(html);
+      for (const match of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)"/g)) {
+        if (match[1] !== path) inbound.set(match[1], (inbound.get(match[1]) ?? new Set()).add(path));
+      }
+    }
+    // Discovery: Google found 8 sitemap URLs "unknown" with 0-2 internal links; every public URL needs 3+ linking pages.
+    for (const path of PUBLIC_PATHS) {
+      if (path === "/") continue;
+      const from = inbound.get(path)?.size ?? 0;
+      assert.ok(from >= 3, `${path} is linked from only ${from} public pages`);
     }
 
     const service = await request("/servicios/desarrollo-software-medida");
@@ -140,6 +177,18 @@ async function main(): Promise<void> {
     assert.equal(notFound.status, 404);
     assert.match(notFound.headers.get("x-robots-tag") ?? "", /noindex/i);
     assert.equal(canonical(await notFound.text()), null);
+
+    // CMS SEO fields win only inside the limits; otherwise the reviewed copy in site-content is served.
+    const pageTitle = (html: string) => read(html, /<title>([^<]*)<\/title>/i);
+    const metaDescription = (html: string) => read(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
+    const outOfRange = await (await request("/blog/cuando-automatizar-procesos-empresa")).text();
+    assert.match(outOfRange, /Artículo cuando-automatizar/, "mock CMS post must be rendered");
+    assert.equal(pageTitle(outOfRange), "Cuándo automatizar procesos en una empresa | TecnoRia");
+    const fallbackMeta = metaDescription(outOfRange) ?? "";
+    assert.ok(fallbackMeta.length >= 120 && fallbackMeta.length <= 160, `fallback meta length ${fallbackMeta.length}`);
+    const inRange = await (await request("/blog/ia-para-equipos-operativos")).text();
+    assert.equal(pageTitle(inRange), "IA para equipos operativos: por dónde empezar | TecnoRia");
+    assert.match(metaDescription(inRange) ?? "", /^Cómo introducir IA en equipos operativos/);
 
     const blogNotFound = await request("/blog/not-a-real-article");
     assert.equal(blogNotFound.status, 404);

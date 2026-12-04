@@ -1,4 +1,6 @@
 import { CommonModule } from "@angular/common";
+import { AgentSceneComponent } from "../components/agent-scene.component";
+import { PointerDirective } from "../directives/pointer.directive";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import {
@@ -44,7 +46,7 @@ const SCENARIO_ICON_PATHS = [
 @Component({
   selector: "app-services-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AgentSceneComponent, PointerDirective],
   styleUrls: ["./services-page.component.css"],
   template: `
     <section class="page-hero section">
@@ -66,18 +68,13 @@ const SCENARIO_ICON_PATHS = [
             </a>
           </div>
         </div>
-
-        <figure class="surface-card visual-card visual-card--page">
-          <img
-            class="page-hero__visual"
-            [src]="visual.src"
-            [alt]="visual.alt"
-            [attr.width]="visual.width"
-            [attr.height]="visual.height"
-            loading="eager"
-          />
-        </figure>
       </div>
+      <figure class="site-container tr-figure">
+        <div class="tr-figure__frame tilt" appPointer>
+          <app-agent-scene kind="build" caption="tuempresa.com" label="Ilustración animada de una web construyéndose por bloques"></app-agent-scene>
+        </div>
+        <figcaption><span>Fig. 01</span>Una web que se monta por bloques y se conecta al resto del negocio.</figcaption>
+      </figure>
     </section>
 
     <section class="section section-accent">
@@ -285,7 +282,7 @@ export class ServicesPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: "Servicios de software, automatización, asistentes e IA aplicada",
+      title: "Servicios de software, automatización e IA",
       description:
         "Servicios de TecnoRia: software a medida, automatización de procesos, chatbots, inteligencia artificial aplicada, plataformas SaaS y consultoría tecnológica.",
       path: "/servicios",

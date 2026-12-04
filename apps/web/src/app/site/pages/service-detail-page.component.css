@@ -12,7 +12,7 @@
   align-content: start;
   gap: 16px;
   min-height: 100%;
-  padding: 30px;
+  padding: 24px 0 0;
 }
 
 .service-cross-link-card::after {
@@ -35,14 +35,10 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(219, 234, 254, 0.92);
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: var(--copper);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
 }

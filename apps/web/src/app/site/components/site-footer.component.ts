@@ -12,11 +12,12 @@ import {
   SITE_REGION,
 } from "../content/site-content";
 import { ConsentService } from "../services/consent.service";
+import { BrandLogoComponent } from "./brand-logo.component";
 
 @Component({
   selector: "app-site-footer",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BrandLogoComponent],
   styleUrls: ["./site-footer.component.css"],
   styles: [
     `
@@ -46,14 +47,8 @@ import { ConsentService } from "../services/consent.service";
       <div class="site-container site-footer__shell">
         <section class="site-footer__lead">
           <div class="site-footer__brand-block">
-            <a class="brand-logo brand-logo--light" routerLink="/">
-              <img
-                class="brand-logo__asset"
-                [src]="logos.lockup.light.src"
-                [alt]="logos.lockup.light.alt"
-                [attr.width]="logos.lockup.light.width"
-                [attr.height]="logos.lockup.light.height"
-              >
+            <a class="brand-logo brand-logo--light" routerLink="/" aria-label="TecnoRia, ir a la home">
+              <app-brand-logo tone="light"></app-brand-logo>
             </a>
             <p>
               Ingeniería de software, automatización e IA aplicada para

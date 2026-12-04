@@ -1,12 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject } from "@angular/core";
+import { Component, Inject, inject } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, RouterModule } from "@angular/router";
 import {
   AUTH_REPOSITORY,
   AuthRepository,
 } from "src/app/domain/repositories/auth.repository";
-import { brandLogos } from "src/app/site/content/site-content";
+import { BrandLogoComponent } from "src/app/site/components/brand-logo.component";
+import { SeoService } from "src/app/site/services/seo.service";
 import { parseApiError } from "../parse-api-error";
 
 @Component({
@@ -14,7 +15,7 @@ import { parseApiError } from "../parse-api-error";
   templateUrl: "./auth-signup.component.html",
   styleUrls: ["./auth-signup.component.css"],
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, BrandLogoComponent, FormsModule, RouterModule],
 })
 export class AuthSignupComponent {
   name = "";
@@ -26,13 +27,19 @@ export class AuthSignupComponent {
   errorMessage = "";
   successMessage = "";
   returnUrl: string | null = null;
-  logos = brandLogos;
 
   constructor(
     @Inject(AUTH_REPOSITORY)
     private readonly authRepository: AuthRepository,
     private readonly route: ActivatedRoute
   ) {
+    // Private pages: no index, no canonical, their own title (the server also sends X-Robots-Tag).
+    inject(SeoService).update({
+      title: "Solicitar acceso al área privada",
+      description: "Solicitud de alta en el área privada de TecnoRia para equipo interno y colaboradores autorizados, con revisión manual de rol y permisos.",
+      path: "/auth-signup",
+      noIndex: true,
+    });
     this.returnUrl = this.route.snapshot.queryParamMap.get("returnUrl");
   }
 

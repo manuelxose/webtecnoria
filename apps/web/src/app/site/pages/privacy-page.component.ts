@@ -54,7 +54,7 @@ export class PrivacyPageComponent implements OnInit {
     this.seo.update({
       title: "Política de privacidad",
       description:
-        "Información básica sobre tratamiento de datos, uso del formulario de contacto y derechos de las personas usuarias.",
+        "Política de privacidad de TecnoRia: qué datos tratamos, cómo usamos el formulario de contacto y cómo puedes ejercer tus derechos sobre tus datos.",
       path: "/politica-de-privacidad",
       imagePath: brandImages.method.src,
       schemas: [
