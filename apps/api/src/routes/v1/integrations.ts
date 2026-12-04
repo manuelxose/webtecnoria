@@ -252,4 +252,47 @@ router.post("/auctorio/launch", requireAdmin, async (req: AuthedRequest, res) =>
   }
 });
 
+/**
+ * Plataforma de streaming (GuíaTV directo): resumen de administración de solo
+ * lectura. La consola propia de la plataforma no se publica; TecnoRia la llama
+ * por loopback con su clave de servicio. La clave nunca sale de aquí.
+ */
+export const STREAMING_TIMEOUT_MS = 8_000;
+
+export type StreamingOverviewResult =
+  | { ok: true; data: unknown }
+  | { ok: false; status: 502 | 503; code: string; message: string };
+
+export async function loadStreamingOverview(
+  config: { url: string; key: string },
+  fetchImpl: typeof fetch = fetch
+): Promise<StreamingOverviewResult> {
+  if (!config.key) {
+    return { ok: false, status: 503, code: "STREAMING_NOT_CONFIGURED", message: "STREAMING_API_KEY no configurada" };
+  }
+  try {
+    const response = await fetchImpl(`${config.url.replace(/\/$/, "")}/integration/tecnoria/overview`, {
+      headers: { authorization: `Bearer ${config.key}`, accept: "application/json" },
+      signal: AbortSignal.timeout(STREAMING_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      return { ok: false, status: 502, code: "STREAMING_UPSTREAM", message: `La plataforma respondió HTTP ${response.status}` };
+    }
+    const body = (await response.json()) as { data?: unknown };
+    return { ok: true, data: body.data ?? null };
+  } catch (error) {
+    return { ok: false, status: 502, code: "STREAMING_UNREACHABLE", message: sanitizeTransportClass(error) };
+  }
+}
+
+router.get("/streaming/overview", requireAdmin, async (_req: AuthedRequest, res) => {
+  const result = await loadStreamingOverview({ url: env.STREAMING_API_URL, key: env.STREAMING_API_KEY });
+  res.setHeader("cache-control", "no-store");
+  if (!result.ok) {
+    res.status(result.status).json({ code: result.code, message: result.message });
+    return;
+  }
+  res.json({ data: result.data });
+});
+
 export default router;

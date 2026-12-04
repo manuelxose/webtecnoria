@@ -26,6 +26,9 @@ const EnvSchema = z.object({
   AUCTORIO_LAUNCH_CLIENT_ID: z.string().default("webtecnoria"),
   AUCTORIO_LAUNCH_SHARED_SECRET: z.string().min(16).default("studio-launch-dev-secret-change-me"),
   AUCTORIO_FIRST_PARTY_WORKSPACES: z.string().default("tecnoria"),
+  // Streaming platform (GuíaTV directo) read-only overview, server to server on loopback.
+  STREAMING_API_URL: z.string().url().default("http://127.0.0.1:4020/api/v1"),
+  STREAMING_API_KEY: z.string().default(""),
 });
 
 const parsed = EnvSchema.safeParse(process.env);

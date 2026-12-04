@@ -400,6 +400,13 @@ export const routes: Routes = [
             (m) => m.AuctorioPageComponent
           ),
       },
+      {
+        path: "products/streaming",
+        loadComponent: () =>
+          import("./core/admin/products/streaming-page.component").then(
+            (m) => m.StreamingPageComponent
+          ),
+      },
       // ── SISTEMA ──────────────────────────────────────────────────────────
       { path: "users", loadComponent: () => import("./core/admin/system/users-page.component").then(m => m.UsersPageComponent) },
       { path: "settings", loadComponent: () => import("./core/admin/system/settings-page.component").then(m => m.SettingsPageComponent) },
