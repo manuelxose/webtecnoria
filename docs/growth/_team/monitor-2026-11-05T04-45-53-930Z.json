@@ -1,0 +1,113 @@
+{
+  "tool": "growth-monitor",
+  "version": 1,
+  "generatedAt": "2026-11-05T04:45:54.997Z",
+  "base": "https://tecnoriasl.com",
+  "release": null,
+  "overall": "PASS",
+  "counts": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "unknown": 1
+  },
+  "notes": [
+    "Served-HTML checks (no_static_google_tag, consent_default_present) prove only what the HTML contains. They cannot prove the absence of network transmission: a script injected at runtime would not appear in the HTML. The authoritative proof is scripts/browser-consent.mjs (real Chrome + CDP request capture, before and after consent)."
+  ],
+  "observations": {
+    "homeStatus": 200,
+    "homeBytes": 125767,
+    "ttfbMs": 613,
+    "title": "Software a medida e IA para empresas en Galicia | TecnoRia",
+    "sitemapStatus": 200,
+    "sitemapUrlCount": 33,
+    "unknownPath": "/growth-monitor-0296870f4b5e",
+    "unknownPathStatus": 404,
+    "staticGoogleTagCount": 0,
+    "consentDefaultPresent": true,
+    "consentDefaultDeniesAnalytics": true,
+    "contactInvalidPayloadStatus": 400,
+    "tls": {
+      "ok": true,
+      "validTo": "Dec 28 17:58:36 2026 GMT",
+      "expiresAt": "2026-12-28T17:58:36.000Z",
+      "daysRemaining": 53
+    },
+    "releaseExpected": null,
+    "releaseMarker": null
+  },
+  "checks": [
+    {
+      "id": "home_http_200",
+      "name": "GET / returns 200",
+      "status": "PASS",
+      "detail": "HTTP 200, 125767 bytes",
+      "extra": {
+        "status": 200
+      }
+    },
+    {
+      "id": "home_title",
+      "name": "served HTML contains a <title>",
+      "status": "PASS",
+      "detail": "<title>Software a medida e IA para empresas en Galicia | TecnoRia</title>"
+    },
+    {
+      "id": "sitemap_url_count",
+      "name": "sitemap.xml lists URLs",
+      "status": "PASS",
+      "detail": "HTTP 200, 33 <loc> entries",
+      "extra": {
+        "locCount": 33
+      }
+    },
+    {
+      "id": "unknown_path_404",
+      "name": "unknown path returns 404",
+      "status": "PASS",
+      "detail": "GET /growth-monitor-0296870f4b5e -> HTTP 404"
+    },
+    {
+      "id": "no_static_google_tag",
+      "name": "no static googletagmanager script tag in served HTML",
+      "status": "PASS",
+      "detail": "no <script src=...googletagmanager.com...> in the served HTML (a literal gtag('config') inside the gated loader is allowed)"
+    },
+    {
+      "id": "consent_default_present",
+      "name": "inline consent default denies analytics_storage",
+      "status": "PASS",
+      "detail": "gtag('consent','default', …) found with analytics_storage:'denied'"
+    },
+    {
+      "id": "contact_rejects_invalid",
+      "name": "POST /api/v1/contact rejects an invalid payload",
+      "status": "PASS",
+      "detail": "HTTP 400 for body {}"
+    },
+    {
+      "id": "tls_days_remaining",
+      "name": "TLS certificate has enough days left",
+      "status": "PASS",
+      "detail": "53 days (valid_to Dec 28 17:58:36 2026 GMT)",
+      "extra": {
+        "daysRemaining": 53
+      }
+    },
+    {
+      "id": "ttfb",
+      "name": "TTFB within budget",
+      "status": "PASS",
+      "detail": "613 ms (budget 2000 ms)",
+      "extra": {
+        "ttfbMs": 613
+      }
+    },
+    {
+      "id": "release_id",
+      "name": "expected release id is the one served",
+      "status": "UNKNOWN",
+      "detail": "no --release argument given and the served HTML exposes no release identifier; the served release cannot be confirmed from HTML"
+    }
+  ]
+}
