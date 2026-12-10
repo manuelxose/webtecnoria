@@ -106,9 +106,10 @@ for db in "${DATABASES[@]}"; do
   fi
 done
 
-# Rotacion: solo despues de intentar todas; el fichero mas reciente de cada base
-# se conserva aunque RETENTION_DAYS sea 0.
-if [ "${#backed_up[@]}" -gt 0 ]; then
+# Rotacion: solo si TODAS las bases se respaldaron. Si una falla varios dias
+# seguidos, sus copias antiguas son las unicas buenas y no se pueden borrar.
+# El fichero mas reciente de cada base se conserva aunque RETENTION_DAYS sea 0.
+if [ "${failures}" -eq 0 ]; then
   while IFS= read -r -d '' candidate; do
     keep_db=""
     for newest in "${backed_up[@]}"; do
